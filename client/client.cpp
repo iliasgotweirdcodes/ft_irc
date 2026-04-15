@@ -1,0 +1,69 @@
+#include "../includes/client.hpp"
+
+Client::Client(int fd) : fd(fd), authenticated(false) {}
+
+Client::Client(const Client& other) {
+    *this = other;
+}
+
+Client& Client::operator=(const Client& other) {
+    if (this != &other) {
+        fd = other.fd;
+        nickname = other.nickname;
+        username = other.username;
+        buffer = other.buffer;
+        authenticated = other.authenticated;
+    }
+    return *this;
+}
+
+Client::~Client() {}
+
+int Client::getFd() const {
+    return fd;
+}
+
+std::string Client::getNickname() const {
+    return nickname;
+}
+
+std::string Client::getUsername() const {
+    return username;
+}
+
+void Client::setNickname(const std::string& nick) {
+    nickname = nick;
+}
+
+void Client::setUsername(const std::string& user) {
+    username = user;
+}
+
+void Client::appendBuffer(const std::string& data) {
+    buffer += data;
+}
+
+std::string Client::extractMessage() {
+    size_t pos = buffer.find("\r\n");
+
+    if (pos == std::string::npos)
+        return "";
+
+    std::string msg = buffer.substr(0, pos);
+    buffer.erase(0, pos + 2);
+
+    return msg;
+}
+
+bool Client::isAuthenticated() const {
+    return authenticated;
+}
+
+void Client::authenticate() {
+    authenticated = true;
+}
+
+void Client::sendMessage(const std::string& msg) {
+    std::string full = msg + "\r\n";
+    send(fd, full.c_str(), full.size(), 0);
+}
