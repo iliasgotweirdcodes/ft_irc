@@ -14,6 +14,8 @@ private:
     std::string username;
     std::string buffer;
     bool authenticated;
+    bool    registered;      // NICK + USER + PASS all done
+    bool    passReceived;
 
 public:
     Client(int fd);
@@ -25,7 +27,13 @@ public:
 
     std::string getNickname() const;
     std::string getUsername() const;
+    bool getRegistered() const;
+    bool getAutonticated() const;
+    bool getPassReceived() const;
 
+    void setRegistred(bool registed);
+    void setPassReceived(bool p_re);
+    void setAutonticated(bool autonticated);
     void setNickname(const std::string& nick);
     void setUsername(const std::string& user);
 

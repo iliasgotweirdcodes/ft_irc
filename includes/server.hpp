@@ -39,6 +39,8 @@ public:
     void handleClientMessage(int fd); // Read + process client input
 
     Client* getClient(int fd);
+    void tryRegister(Client& client);
+    void sendReply(Client& client, const std::string& msg);
     //Channel* getChannel(const std::string& name);
 
     //void createChannel(const std::string& name);

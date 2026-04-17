@@ -178,3 +178,31 @@ Client* Server::getClient(int fd)
 
     return it->second;
 }
+
+void Server::sendReply(Client& client, const std::string& msg)
+{
+    send(client.getFd(), msg.c_str(), msg.size(), 0);
+}
+
+void Server::tryRegister(Client& client)
+{
+    if (client.getRegistered())
+        return;
+    if (client.getNickname().empty() || client.getNickname().empty())
+        return;   // still waiting for the other command
+
+    if (!client.getPassReceived())
+    {
+        sendReply(client, ":server 464 * :Password required\r\n");
+        removeClient(client.getFd());
+        return;
+    }
+
+    client.setRegistred(true);
+    sendReply(client,
+        ":server 001 " + client.getNickname() +
+        " :Welcome to the IRC Network " +
+        client.getNickname() + "!" + client.getUsername() + "@localhost\r\n");
+
+    std::cout << "Client registered: " << client.getNickname() << "\n";
+}
