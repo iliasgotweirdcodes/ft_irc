@@ -49,7 +49,7 @@ public:
     void removeClient(int fd);
     bool isClientInChannel(int fd) const;
 
-    // operators
+    // opers
     void addOperator(Client* client);
     void removeOperator(int fd);
     bool isOperator(int fd) const;
