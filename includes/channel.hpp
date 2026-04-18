@@ -8,6 +8,14 @@
 
 class Client;
 
+enum JoinResult {
+    JOIN_OK,
+    JOIN_ALREADY_IN,
+    JOIN_FULL,
+    JOIN_BAD_KEY,
+    JOIN_INVITE_ONLY
+};
+
 class Channel {
 private:
     std::string _name;
@@ -57,6 +65,7 @@ public:
     // invite
     void addInvited(Client* client);
     bool isInvited(Client* client) const;
+    void removeInvited(Client* client);
 
     // actions
     void broadcast(const std::string& msg, int senderFd);
@@ -64,7 +73,7 @@ public:
     void kick(Client* target, Client* by, const std::string& reason);
 
     // join logic
-    bool canJoin(Client* client, const std::string& key);
+    JoinResult canJoin(Client* client, const std::string& key) const;
 
     bool isEmpty() const;
 };
