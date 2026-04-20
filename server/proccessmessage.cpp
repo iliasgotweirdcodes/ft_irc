@@ -35,10 +35,11 @@ void Server::process_message(Client *client)
 
 void Server::parseAndexec(Client* client, const std::string& line)
 {
-    std::string              cmd;
+    std::string cmd;
     std::vector<std::string> params;
 
     std::string rest = line;
+
     if (!rest.empty() && rest[0] == ':')
     {
         size_t sp = rest.find(' ');
@@ -46,6 +47,7 @@ void Server::parseAndexec(Client* client, const std::string& line)
             return;
         rest = rest.substr(sp + 1);
     }
+
     {
         size_t sp = rest.find(' ');
         if (sp == std::string::npos)
@@ -82,142 +84,38 @@ void Server::parseAndexec(Client* client, const std::string& line)
             rest.erase(0, 1);
     }
 
-    std::cout << "[Recv fd=" << client->getFd() << "] "
-              << cmd;
+    std::cout << "[Recv fd=" << client->getFd() << "] " << cmd;
     for (size_t i = 0; i < params.size(); ++i)
         std::cout << " " << params[i];
+    std::cout << std::endl;
+
+    // ---------------- PING (ALWAYS ALLOWED) ----------------
+    if (cmd == "PING")
+    {
+        std::string nick;
+
+        if (client->getNickname().empty())
+            nick = UNREGISTERED_NICK;
+        else
+            nick = client->getNickname();
+
+        if (params.size() < 1)
+        {
+            sendReply(*client, ERR_NOORIGIN(nick));
+            return;
+        }
+
+        sendReply(*client, RPL_PONG("ircserv", params[0]));
+        return;
+    }
+
+    // ---------------- AUTH ----------------
     if (!client->getRegistered())
     {
         clientAutontication(client, cmd, params);
-        cmd.clear();
-        params.clear();
         return;
     }
 }
-
-// void Server::clientAutontication(Client *client, const std::string &cmd, const std::vector<std::string> &params)
-// {
-//     if (cmd == "PASS")
-//     {
-//         if (client->getPassReceived())
-//         {
-//             sendReply(*client, "ERR_ALREADYREGISTERED\r\n");
-//             return;
-//         }
-
-//         if (params.size() < 1)
-//         {
-//             sendReply(*client, "ERR_NEEDMOREPARAMS\r\n");
-//             return;
-//         }
-
-//         if (params[0] == this->password)
-//         {
-//             client->setPassReceived(true);
-//             sendReply(*client, "PASS_SEC\r\n");
-//         }
-//         else
-//         {
-//             sendReply(*client, "ERR_PASSWDMISMATCH\r\n");
-//         }
-
-//         tryRegister(*client);
-//     }
-//     else if (cmd == "NICK")
-//     {
-//         if (params.size() < 1)
-//         {
-//             sendReply(*client, "ERR_NEEDMOREPARAMS\r\n");
-//             return;
-//         }
-
-//         client->setNickname(params[0]);
-
-//         tryRegister(*client);
-//     }
-//     else if (cmd == "USER")
-//     {
-//         if (client->getRegistered())
-//         {
-//             sendReply(*client, "ERR_ALREADYREGISTERED\r\n");
-//             return;
-//         }
-
-//         if (params.size() < 4)
-//         {
-//             sendReply(*client, "ERR_NEEDMOREPARAMS\r\n");
-//             return;
-//         }
-
-//         client->setUsername(params[0]);
-//         client->setHostname(params[1]);
-//         client->setServername(params[2]);
-//         client->setRealname(params[3]);
-//         // std::cout << client->getUsername() << std::endl;
-//         // std::cout << client->getHostname() << std::endl;
-//         // std::cout << client->getServername() << std::endl;
-//         // std::cout << client->getRealname() << std::endl;
-//         tryRegister(*client);
-//     }
-//     else
-//     {
-//         sendReply(*client, " :You have not registered\r\n");
-//     }
-// }
-
-// void Server::clientAutontication(Client *client,std::vector<std::string> line)
-// {
-//     //std::cout << line[0] << "wertyuiop[]" << std::endl;
-//     if (line[0] == "PASS")
-//     {
-//         if (client->getPassReceived() == true)
-//         {
-//             std::cout << "passsssssssssssssssss" << std::endl;
-//         }
-//         else if (line[1] == this->password)
-//         {
-//             client->setPassReceived(true);
-//         }
-//         else
-//         {
-//             sendReply(*client, "incorect password\r\n");
-//         }
-//     }
-//     else if(line[0] == "NICK")
-//     {
-//         if (client->getPassReceived() == false)
-//             sendReply(*client, "set password\r\n");
-//         else
-//             client->setNickname(line[1]);
-//     }
-//     else if (line[0] == "USER")
-//     {
-//         if (client->getPassReceived() == false)
-//             sendReply(*client, "set password\r\n");
-//         else if (client->getRegistered() == true)
-//         {
-//             sendReply(*client, "ERR_ALREADYREGISTRED\r\n");
-//         }
-//         else if (line.size() != 5)
-//         {
-//             sendReply(*client, "ERR_NEEDMOREPARAMS \r\n");
-//         }
-//         else
-//         {
-//             client->setUsername(line[1]);
-//             client->setHostname(line[2]);
-//             client->setServername(line[3]);
-//             client->setRealname(line[4]);
-//         }
-//         //client->setRegistred(true);
-//         tryRegister(*client);
-//     }
-//     else
-//     {
-//         sendReply(*client, " :You have not registered\r\n");
-//         return;
-//     }
-// }
 
 void Server::clientAutontication(Client *client,
                                  const std::string &cmd,
@@ -232,7 +130,8 @@ void Server::clientAutontication(Client *client,
 
     if (cmd == "PASS")
     {
-        if (client->getRegistered())
+        // FIX: PASS should check pass state, not full registration
+        if (client->getPassReceived())
         {
             sendReply(*client, ERR_ALREADYREGISTRED(nick));
             return;
@@ -245,9 +144,7 @@ void Server::clientAutontication(Client *client,
         }
 
         if (params[0] == this->password)
-        {
             client->setPassReceived(true);
-        }
         else
         {
             sendReply(*client, ERR_PASSWDMISMATCH(nick));
@@ -284,7 +181,7 @@ void Server::clientAutontication(Client *client,
         client->setUsername(params[0]);
         client->setHostname(params[1]);
         client->setServername(params[2]);
-        client->setRealname(params[3]);
+        client->setRealname(params[3]); // NOTE: RFC realname should be trailing param
 
         tryRegister(*client);
     }
@@ -292,18 +189,4 @@ void Server::clientAutontication(Client *client,
     {
         sendReply(*client, ERR_NOTREGISTERED());
     }
-}
-
-std::vector<std::string> Server::splitIRC(const std::string& line)
-{
-    std::vector<std::string> result;
-    std::stringstream ss(line);
-    std::string word;
-
-    while (ss >> word)
-    {
-        if (word != ":")
-            result.push_back(word);
-    }
-    return result;
 }

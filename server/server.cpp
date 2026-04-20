@@ -1,29 +1,50 @@
 #include "../includes/server.hpp"
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
-// #include <iostream>
-// #include <poll.h>
-// #include <vector>
-// #include <unistd.h>
-// #include <cstring>
-// #include <arpa/inet.h>
-// #include <sys/socket.h>
+
+#include <signal.h>
+#include <unistd.h>
+#include <cstring>
+
+// ---------------- SAFE GLOBAL EXIT ----------------
+static bool g_running = true;
+
+static void signalHandler(int)
+{
+    g_running = false;
+}
 
 Server::Server(int port, const std::string& password)
 {
     this->password = password;
     this->port = port;
+    serverSocket = -1;
 }
 
-Server::~Server() {}
+Server::~Server()
+{
+    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
+    {
+        close(it->first);
+        delete it->second;
+    }
+    clients.clear();
+
+    if (serverSocket >= 0)
+        close(serverSocket);
+}
 
 void Server::init()
 {
+    signal(SIGINT, signalHandler);
+    signal(SIGQUIT, signalHandler);
+
     serverSocket = socket(AF_INET, SOCK_STREAM, 0);
     if (serverSocket < 0)
     {
-        std::cerr << "socket error\n";
-        exit(EXIT_FAILURE);
+        // std::cerr << "socket error\n";
+        // exit(EXIT_FAILURE);
+        throw std::runtime_error("socket error\n");
     }
 
     int opt = 1;
@@ -38,18 +59,22 @@ void Server::init()
 
     if (bind(serverSocket, (sockaddr*)&serverAddr, sizeof(serverAddr)) < 0)
     {
-        std::cerr << "bind failed\n";
-        exit(EXIT_FAILURE);
+        // std::cerr << "bind failed\n";
+        // exit(EXIT_FAILURE);
+        throw std::runtime_error( "bind failed\n");
     }
 
     if (listen(serverSocket, 10) < 0)
     {
-        std::cerr << "listen failed\n";
-        exit(EXIT_FAILURE);
+        // std::cerr << "listen failed\n";
+        // exit(EXIT_FAILURE);
+        throw std::runtime_error("listen failed\n");
     }
 
     std::cout << "Server started\n";
 }
+
+// ---------------- ACCEPT ----------------
 
 int Server::acceptClient()
 {
@@ -68,6 +93,8 @@ int Server::acceptClient()
     std::cout << "Client connected fd=" << fd << "\n";
     return fd;
 }
+
+// ---------------- REMOVE CLIENT ----------------
 
 void Server::removeClient(int fd)
 {
@@ -103,17 +130,16 @@ void Server::run()
     serverPoll.events = POLLIN;
     fds.push_back(serverPoll);
 
-    while (true)
+    while (g_running)
     {
+        if (fds.empty())
+            continue;
+
         if (poll(&fds[0], fds.size(), -1) < 0)
-        {
-            std::cerr << "poll failed\n";
-            return;
-        }
+            continue;
 
         for (size_t i = 0; i < fds.size(); i++)
         {
-            // handle disconnect/error
             if (fds[i].revents & (POLLHUP | POLLERR))
             {
                 removeClient(fds[i].fd);
@@ -137,34 +163,11 @@ void Server::run()
             }
         }
     }
+
+    std::cout << "Server shutting down...\n";
 }
 
 // ---------------- HANDLE MESSAGE ----------------
-
-// std::string& buf = client->getReadBuf();
-
-//     while (true)
-//     {
-//         size_t pos = buf.find("\r\n");
-//         if (pos == std::string::npos)
-//         {
-//             // Also handle bare \n clients
-//             pos = buf.find('\n');
-//             if (pos == std::string::npos)
-//                 break;
-//         }
-//         std::string line = buf.substr(0, pos);
-//         buf.erase(0, pos + (buf[pos] == '\r' ? 2 : 1));
-
-//         if (!line.empty())
-//             _parseAndDispatch(client, line);
-
-//         // Client might have been removed (QUIT)
-//         if (_clients.find(client->getFd()) == _clients.end())
-//             return;
-//     }
-
-
 
 void Server::handleClientMessage(int fd)
 {
@@ -173,7 +176,6 @@ void Server::handleClientMessage(int fd)
 
     if (bytes <= 0)
     {
-        std::cout << "Client disconnected fd=" << fd << "\n";
         removeClient(fd);
         return;
     }
@@ -200,10 +202,17 @@ Client* Server::getClient(int fd)
     return it->second;
 }
 
+// ---------------- SEND ----------------
+
 void Server::sendReply(Client& client, const std::string& msg)
 {
-    send(client.getFd(), msg.c_str(), msg.size(), 0);
+    if (send(client.getFd(), msg.c_str(), msg.size(), 0) < 0)
+    {
+        std::cerr << "send failed\n";
+    }
 }
+
+// ---------------- REGISTER ----------------
 
 void Server::tryRegister(Client& client)
 {

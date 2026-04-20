@@ -46,7 +46,6 @@ public:
     void clientAutontication(Client *client,
                                  const std::string &cmd,
                                  const std::vector<std::string> &params);
-    std::vector<std::string> splitIRC(const std::string& line);
     //Channel* getChannel(const std::string& name);
 
     //void createChannel(const std::string& name);
