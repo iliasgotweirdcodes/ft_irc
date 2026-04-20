@@ -30,10 +30,13 @@ public:
 
     std::string getNickname() const;
     std::string getUsername() const;
+    std::string getHostname() const;
+    std::string getServername() const;
+    std::string getRealname() const;
     bool getRegistered() const;
     bool getAutonticated() const;
     bool getPassReceived() const;
-    std::string get_buffer() const;
+    std::string &get_buffer();
 
     void setRegistred(bool registed);
     void setPassReceived(bool p_re);

@@ -1,5 +1,6 @@
 #include "../includes/server.hpp"
 #include "../includes/client.hpp"
+#include "../includes/replies.hpp"
 // #include <iostream>
 // #include <poll.h>
 // #include <vector>
@@ -182,15 +183,8 @@ void Server::handleClientMessage(int fd)
     Client* client = getClient(fd);
     if (!client)
         return;
-    std::cout << buffer << std::endl;
-    
-    client->appendBuffer(std::string(buffer));
 
-    std::string msg;
-    while (!(msg = client->extractMessage()).empty())
-    {
-        std::cout << "[" << fd << "] " << msg << "\n";
-    }
+    client->appendBuffer(std::string(buffer));
     process_message(client);
 }
 
@@ -213,7 +207,6 @@ void Server::sendReply(Client& client, const std::string& msg)
 
 void Server::tryRegister(Client& client)
 {
-
     if (client.getPassReceived()
         && !client.getNickname().empty()
         && !client.getUsername().empty()
@@ -221,25 +214,16 @@ void Server::tryRegister(Client& client)
     {
         client.setRegistred(true);
 
-        sendReply(client, ":Welcome to IRC\r\n");
+        std::string nick;
+
+        if (client.getNickname().empty())
+            nick = UNREGISTERED_NICK;
+        else
+            nick = client.getNickname();
+
+        sendReply(client, RPL_WELCOME(nick));
+        sendReply(client, RPL_YOURHOST(nick, "ircserv", "1.0"));
+        sendReply(client, RPL_CREATED(nick, "today"));
+        sendReply(client, RPL_MYINFO(nick, "ircserv", "1.0", "i", "itkol"));
     }
-    // if (client.getRegistered())
-    //     return;
-    // if (client.getNickname().empty() || client.getNickname().empty())
-    //     return;   // still waiting for the other command
-
-    // if (!client.getPassReceived())
-    // {
-    //     sendReply(client, ":server 464 * :Password required\r\n");
-    //     removeClient(client.getFd());
-    //     return;
-    // }
-
-    // client.setRegistred(true);
-    // sendReply(client,
-    //     ":server 001 " + client.getNickname() +
-    //     " :Welcome to the IRC Network " +
-    //     client.getNickname() + "!" + client.getUsername() + "@localhost\r\n");
-
-    // std::cout << "Client registered: " << client.getNickname() << "\n";
 }

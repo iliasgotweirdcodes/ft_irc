@@ -98,7 +98,7 @@ void Client::setRegistred(bool registred)
     this->registered = registred;
 }
 
-std::string Client::get_buffer() const
+std::string &Client::get_buffer()
 {
     return (this->buffer);
 }
@@ -116,4 +116,19 @@ void Client::setServername(const std::string &servername)
 void Client::setRealname(const std::string &realname)
 {
     this->realname = realname;
+}
+
+std::string Client::getHostname() const
+{
+    return (this->hostname);
+}
+
+std::string Client::getServername() const
+{
+    return (this->servername);
+}
+
+std::string Client::getRealname() const
+{
+    return (this->realname);
 }
