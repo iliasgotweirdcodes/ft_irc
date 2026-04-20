@@ -1,15 +1,16 @@
+
 #include "../includes/server.hpp"
 #include "../includes/channel.hpp"
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
 
 // INVITE <nickname> <channel>
-void Server::cmdINVITE(Client* c, const std::vector<std::string>& params)
+void Server::cmdINVITE(Client* c, std::vector<std::string>& params)
 {
     if (!c)
         return;
 
-    const std::string nick = safeNick(c);
+    std::string nick = safeNick(c);
 
     if (params.size() < 2)
     {
@@ -17,8 +18,8 @@ void Server::cmdINVITE(Client* c, const std::vector<std::string>& params)
         return;
     }
 
-    const std::string& targetNick = params[0];
-    const std::string& chanName   = params[1];
+    std::string& targetNick = params[0];
+    std::string& chanName   = params[1];
 
     // target must exist
     Client* target = getClientByNick(targetNick);

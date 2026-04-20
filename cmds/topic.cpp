@@ -1,9 +1,11 @@
+
 #include "../includes/server.hpp"
 #include "../includes/channel.hpp"
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
 
-void Server::cmdTOPIC(Client* c, const std::vector<std::string>& params)
+// TOPIC <channel> [<topic>]
+void Server::cmdTOPIC(Client* c, std::vector<std::string>& params)
 {
     if (!c)
         return;
@@ -16,7 +18,7 @@ void Server::cmdTOPIC(Client* c, const std::vector<std::string>& params)
         return;
     }
 
-    const std::string& chanName = params[0];
+    std::string& chanName = params[0];
 
     Channel* ch = getChannel(chanName);
     if (!ch)

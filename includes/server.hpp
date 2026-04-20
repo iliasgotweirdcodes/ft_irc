@@ -27,13 +27,13 @@ class Server {
         std::map<std::string, Channel*> _channels;
 
         // commands :
-        void cmdJOIN(Client* c, const std::vector<std::string>& args);
-        void cmdPART(Client* c, const std::vector<std::string>& args);
-        void cmdTOPIC(Client* c, const std::vector<std::string>& args);
-        void cmdKICK(Client* c, const std::vector<std::string>& args);
-        void cmdMODE(Client* c, const std::vector<std::string>& args);
-        void cmdINVITE(Client* c, const std::vector<std::string>& args);
-        void cmdPRIVMSG(Client* c, const std::vector<std::string>& args);
+        void cmdJOIN(Client* c, std::vector<std::string>& params);
+        void cmdPART(Client* c, std::vector<std::string>& params);
+        void cmdTOPIC(Client* c, std::vector<std::string>& params);
+        void cmdKICK(Client* c, std::vector<std::string>& params);
+        void cmdMODE(Client* c, std::vector<std::string>& params);
+        void cmdINVITE(Client* c, std::vector<std::string>& params);
+        void cmdPRIVMSG(Client* c, std::vector<std::string>& params);
 
         // helpers
         std::string safeNick(Client* c) const;
