@@ -110,13 +110,13 @@ void Server::parseAndexec(Client* client, const std::string& line)
 
     if (!client->getRegistered())
     {
-        clientAutontication(client, cmd, params);
+        clientAuthentication(client, cmd, params);
         return;
     }
     handlecmds(client, cmd, params);
 }
 
-void Server::clientAutontication(Client *client,
+void Server::clientAuthentication(Client *client,
                                  const std::string &cmd,
                                  const std::vector<std::string> &params)
 {

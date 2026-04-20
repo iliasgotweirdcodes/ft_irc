@@ -43,7 +43,7 @@ public:
     void sendReply(Client& client, const std::string& msg);
     void process_message(Client *client);
     void parseAndexec(Client* client, const std::string& line);
-    void clientAutontication(Client *client,
+    void clientAuthentication(Client *client,
                                  const std::string &cmd,
                                  const std::vector<std::string> &params);
     void handleQuit(Client* client, const std::vector<std::string>& params);
