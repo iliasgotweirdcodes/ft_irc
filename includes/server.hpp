@@ -41,6 +41,12 @@ public:
     Client* getClient(int fd);
     void tryRegister(Client& client);
     void sendReply(Client& client, const std::string& msg);
+    void process_message(Client *client);
+    void parseAndexec(Client* client, const std::string& line);
+    void clientAutontication(Client *client,
+                                 const std::string &cmd,
+                                 const std::vector<std::string> &params);
+    std::vector<std::string> splitIRC(const std::string& line);
     //Channel* getChannel(const std::string& name);
 
     //void createChannel(const std::string& name);

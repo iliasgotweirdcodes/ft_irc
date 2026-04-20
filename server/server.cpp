@@ -140,9 +140,34 @@ void Server::run()
 
 // ---------------- HANDLE MESSAGE ----------------
 
+// std::string& buf = client->getReadBuf();
+
+//     while (true)
+//     {
+//         size_t pos = buf.find("\r\n");
+//         if (pos == std::string::npos)
+//         {
+//             // Also handle bare \n clients
+//             pos = buf.find('\n');
+//             if (pos == std::string::npos)
+//                 break;
+//         }
+//         std::string line = buf.substr(0, pos);
+//         buf.erase(0, pos + (buf[pos] == '\r' ? 2 : 1));
+
+//         if (!line.empty())
+//             _parseAndDispatch(client, line);
+
+//         // Client might have been removed (QUIT)
+//         if (_clients.find(client->getFd()) == _clients.end())
+//             return;
+//     }
+
+
+
 void Server::handleClientMessage(int fd)
 {
-    char buffer[1024];
+    char buffer[600];
     int bytes = recv(fd, buffer, sizeof(buffer) - 1, 0);
 
     if (bytes <= 0)
@@ -157,7 +182,8 @@ void Server::handleClientMessage(int fd)
     Client* client = getClient(fd);
     if (!client)
         return;
-
+    std::cout << buffer << std::endl;
+    
     client->appendBuffer(std::string(buffer));
 
     std::string msg;
@@ -165,6 +191,7 @@ void Server::handleClientMessage(int fd)
     {
         std::cout << "[" << fd << "] " << msg << "\n";
     }
+    process_message(client);
 }
 
 // ---------------- GET CLIENT ----------------
@@ -186,23 +213,33 @@ void Server::sendReply(Client& client, const std::string& msg)
 
 void Server::tryRegister(Client& client)
 {
-    if (client.getRegistered())
-        return;
-    if (client.getNickname().empty() || client.getNickname().empty())
-        return;   // still waiting for the other command
 
-    if (!client.getPassReceived())
+    if (client.getPassReceived()
+        && !client.getNickname().empty()
+        && !client.getUsername().empty()
+        && !client.getRegistered())
     {
-        sendReply(client, ":server 464 * :Password required\r\n");
-        removeClient(client.getFd());
-        return;
+        client.setRegistred(true);
+
+        sendReply(client, ":Welcome to IRC\r\n");
     }
+    // if (client.getRegistered())
+    //     return;
+    // if (client.getNickname().empty() || client.getNickname().empty())
+    //     return;   // still waiting for the other command
 
-    client.setRegistred(true);
-    sendReply(client,
-        ":server 001 " + client.getNickname() +
-        " :Welcome to the IRC Network " +
-        client.getNickname() + "!" + client.getUsername() + "@localhost\r\n");
+    // if (!client.getPassReceived())
+    // {
+    //     sendReply(client, ":server 464 * :Password required\r\n");
+    //     removeClient(client.getFd());
+    //     return;
+    // }
 
-    std::cout << "Client registered: " << client.getNickname() << "\n";
+    // client.setRegistred(true);
+    // sendReply(client,
+    //     ":server 001 " + client.getNickname() +
+    //     " :Welcome to the IRC Network " +
+    //     client.getNickname() + "!" + client.getUsername() + "@localhost\r\n");
+
+    // std::cout << "Client registered: " << client.getNickname() << "\n";
 }
