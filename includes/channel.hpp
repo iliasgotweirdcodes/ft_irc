@@ -5,8 +5,17 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include "../includes/replies.hpp"
 
 class Client;
+
+enum JoinResult {
+    JOIN_OK,
+    JOIN_ALREADY_IN,
+    JOIN_INVITE_ONLY,
+    JOIN_BAD_KEY,
+    JOIN_FULL
+};
 
 class Channel {
 private:
@@ -42,14 +51,14 @@ public:
     void setUserLimit(int val);
 
     // topic
-    void setTopic(Client* client, const std::string& topic);
+    bool setTopic(Client* client, const std::string& topic);
 
     // clients
     void addClient(Client* client);
     void removeClient(int fd);
     bool isClientInChannel(int fd) const;
 
-    // opers
+    // operators
     void addOperator(Client* client);
     void removeOperator(int fd);
     bool isOperator(int fd) const;
@@ -57,6 +66,7 @@ public:
     // invite
     void addInvited(Client* client);
     bool isInvited(Client* client) const;
+    void removeInvited(Client *client);
 
     // actions
     void broadcast(const std::string& msg, int senderFd);
@@ -64,9 +74,11 @@ public:
     void kick(Client* target, Client* by, const std::string& reason);
 
     // join logic
-    bool canJoin(Client* client, const std::string& key);
+    JoinResult canJoin(Client* client, const std::string& key) const;
 
     bool isEmpty() const;
+
+    std::string buildNamesList() const;
 };
 
 #endif

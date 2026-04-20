@@ -1,5 +1,6 @@
 #include "../includes/server.hpp"
 #include "../includes/client.hpp"
+#include "../includes/channel.hpp"
 // #include <iostream>
 // #include <poll.h>
 // #include <vector>
@@ -14,7 +15,14 @@ Server::Server(int port, const std::string& password)
     this->port = port;
 }
 
-Server::~Server() {}
+Server::~Server() 
+{
+    for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); it++)
+        delete it->second;
+    _channels.clear();
+
+    // also delete clients, close sockets, etc. (your existing cleanup)
+}
 
 void Server::init()
 {
@@ -70,6 +78,24 @@ int Server::acceptClient()
 
 void Server::removeClient(int fd)
 {
+    // 1) Remove client from all channels FIRST (because channels store Client*)
+    for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); )
+    {
+        Channel* ch = it->second;
+        if (ch)
+            ch->removeClient(fd);
+
+        // delete channel if empty
+        if (ch && ch->isEmpty())
+        {
+            delete ch;
+            std::map<std::string, Channel*>::iterator toErase = it++;
+            _channels.erase(toErase);
+        }
+        else
+            it++;
+    }
+
     std::map<int, Client*>::iterator it = clients.find(fd);
 
     if (it != clients.end())
@@ -177,4 +203,62 @@ Client* Server::getClient(int fd)
         return NULL;
 
     return it->second;
+}
+
+// 1) getChannel: returns NULL if not found
+Channel* Server::getChannel(const std::string& name)
+{
+    std::map<std::string, Channel*>::iterator it = _channels.find(name);
+    if (it == _channels.end())
+        return NULL;
+    return it->second;
+}
+
+// 2) getOrCreateChannel: creates if missing
+Channel* Server::getOrCreateChannel(const std::string& name)
+{
+    Channel* ch = getChannel(name);
+    if (ch)
+        return ch;
+
+    ch = new Channel(name);
+    _channels[name] = ch;
+    return ch;
+}
+
+// 3) removeChannelIfEmpty: delete channel object if no members
+void Server::removeChannelIfEmpty(const std::string& name)
+{
+    std::map<std::string, Channel*>::iterator it = _channels.find(name);
+    if (it == _channels.end())
+        return;
+
+    if (it->second && it->second->isEmpty())
+    {
+        delete it->second;
+        _channels.erase(it);
+    }
+}
+
+std::string Server::safeNick(Client* c) const
+{
+    if (!c || c->getNickname().empty())
+        return "*";
+    return c->getNickname();
+}
+
+std::string Server::makePrefix(Client* c) const
+{
+    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), "localhost");
+}
+
+Client* Server::getClientByNick(const std::string& nick)
+{
+    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
+    {
+        Client* c = it->second;
+        if (c && c->getNickname() == nick)
+            return c;
+    }
+    return NULL;
 }

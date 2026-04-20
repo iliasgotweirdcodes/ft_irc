@@ -1,0 +1,22 @@
+
+
+// When to call removeChannelIfEmpty
+After any action that can empty a channel:
+
+after PART
+after KICK
+after client disconnect (QUIT / removeClient(fd)), because you’ll remove the user from all channels
+//
+
+
+/// TOPIC
+std::string topic = params[1];
+for (size_t i = 2; i < params.size(); ++i)
+    topic += " " + params[i];
+
+// remove leading ':' if present
+if (!topic.empty() && topic[0] == ':')
+    topic.erase(0, 1);
+
+ch->setTopic(c, topic);
+///

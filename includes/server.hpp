@@ -17,31 +17,50 @@ class Client;
 class Channel;
 
 class Server {
-private:
-    int port;
-    std::string password;
-    int serverSocket;
+    private:
+        int port;
+        std::string password;
+        int serverSocket;
 
-    std::map<int, Client*> clients;       // key = socket fd
-    std::vector<struct pollfd> fds; 
-    //std::map<std::string, Channel*> _channels;
+        std::map<int, Client*> clients;       // key = socket fd
+        std::vector<struct pollfd> fds; 
+        std::map<std::string, Channel*> _channels;
 
-public:
-    //Server();
-    Server(int port, const std::string& password);
-    ~Server();
+        // commands :
+        void cmdJOIN(Client* c, const std::vector<std::string>& args);
+        void cmdPART(Client* c, const std::vector<std::string>& args);
+        void cmdTOPIC(Client* c, const std::vector<std::string>& args);
+        void cmdKICK(Client* c, const std::vector<std::string>& args);
+        void cmdMODE(Client* c, const std::vector<std::string>& args);
+        void cmdINVITE(Client* c, const std::vector<std::string>& args);
+        void cmdPRIVMSG(Client* c, const std::vector<std::string>& args);
 
-    void init();                 // Create socket, bind, listen
-    void run();                  // Main loop (poll/select)
-    int acceptClient();         // Accept new connection
-    void removeClient(int fd);   // Disconnect client cleanly
+        // helpers
+        std::string safeNick(Client* c) const;
+        std::string makePrefix(Client* c) const;
+        Client* getClientByNick(const std::string& nick);
 
-    void handleClientMessage(int fd); // Read + process client input
+    public:
+        //Server();
+        Server(int port, const std::string& password);
+        ~Server();
 
-    Client* getClient(int fd);
-    //Channel* getChannel(const std::string& name);
+        void init();                 // Create socket, bind, listen
+        void run();                  // Main loop (poll/select)
+        int acceptClient();         // Accept new connection
+        void removeClient(int fd);   // Disconnect client cleanly
 
-    //void createChannel(const std::string& name);
+        void handleClientMessage(int fd); // Read + process client input
+
+        Client* getClient(int fd);
+        //Channel* getChannel(const std::string& name);
+
+        //void createChannel(const std::string& name);
+
+        //channel methods
+        Channel* getChannel(const std::string& name);
+        Channel* getOrCreateChannel(const std::string& name);
+        void removeChannelIfEmpty(const std::string& name);
 };
 
 #endif
