@@ -5,7 +5,7 @@
 
 void Server::process_message(Client *client)
 {
-    std::string &buf = client->get_buffer(); // must return std::string&
+    std::string &buf = client->get_buffer();
 
     while (true)
     {
@@ -89,7 +89,6 @@ void Server::parseAndexec(Client* client, const std::string& line)
         std::cout << " " << params[i];
     std::cout << std::endl;
 
-    // ---------------- PING (ALWAYS ALLOWED) ----------------
     if (cmd == "PING")
     {
         std::string nick;
@@ -109,7 +108,6 @@ void Server::parseAndexec(Client* client, const std::string& line)
         return;
     }
 
-    // ---------------- AUTH ----------------
     if (!client->getRegistered())
     {
         clientAutontication(client, cmd, params);
@@ -130,7 +128,6 @@ void Server::clientAutontication(Client *client,
 
     if (cmd == "PASS")
     {
-        // FIX: PASS should check pass state, not full registration
         if (client->getPassReceived())
         {
             sendReply(*client, ERR_ALREADYREGISTRED(nick));
@@ -181,7 +178,7 @@ void Server::clientAutontication(Client *client,
         client->setUsername(params[0]);
         client->setHostname(params[1]);
         client->setServername(params[2]);
-        client->setRealname(params[3]); // NOTE: RFC realname should be trailing param
+        client->setRealname(params[3]);
 
         tryRegister(*client);
     }

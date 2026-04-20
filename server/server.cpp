@@ -74,8 +74,6 @@ void Server::init()
     std::cout << "Server started\n";
 }
 
-// ---------------- ACCEPT ----------------
-
 int Server::acceptClient()
 {
     sockaddr_in clientAddr;
@@ -93,8 +91,6 @@ int Server::acceptClient()
     std::cout << "Client connected fd=" << fd << "\n";
     return fd;
 }
-
-// ---------------- REMOVE CLIENT ----------------
 
 void Server::removeClient(int fd)
 {
@@ -118,8 +114,6 @@ void Server::removeClient(int fd)
 
     std::cout << "Client removed fd=" << fd << "\n";
 }
-
-// ---------------- RUN LOOP ----------------
 
 void Server::run()
 {
@@ -167,8 +161,6 @@ void Server::run()
     std::cout << "Server shutting down...\n";
 }
 
-// ---------------- HANDLE MESSAGE ----------------
-
 void Server::handleClientMessage(int fd)
 {
     char buffer[600];
@@ -190,8 +182,6 @@ void Server::handleClientMessage(int fd)
     process_message(client);
 }
 
-// ---------------- GET CLIENT ----------------
-
 Client* Server::getClient(int fd)
 {
     std::map<int, Client*>::iterator it = clients.find(fd);
@@ -202,8 +192,6 @@ Client* Server::getClient(int fd)
     return it->second;
 }
 
-// ---------------- SEND ----------------
-
 void Server::sendReply(Client& client, const std::string& msg)
 {
     if (send(client.getFd(), msg.c_str(), msg.size(), 0) < 0)
@@ -211,8 +199,6 @@ void Server::sendReply(Client& client, const std::string& msg)
         std::cerr << "send failed\n";
     }
 }
-
-// ---------------- REGISTER ----------------
 
 void Server::tryRegister(Client& client)
 {
