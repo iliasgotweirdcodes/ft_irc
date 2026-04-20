@@ -113,6 +113,7 @@ void Server::parseAndexec(Client* client, const std::string& line)
         clientAutontication(client, cmd, params);
         return;
     }
+    handlecmds(client, cmd, params);
 }
 
 void Server::clientAutontication(Client *client,
@@ -185,5 +186,22 @@ void Server::clientAutontication(Client *client,
     else
     {
         sendReply(*client, ERR_NOTREGISTERED());
+    }
+}
+
+void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
+{
+    if (cmd == "QUIT")
+        handleQuit(client, params);
+    else
+    { 
+        std::string nick;
+
+        if (client->getNickname().empty())
+            nick = UNREGISTERED_NICK;
+        else
+            nick = client->getNickname();
+
+        sendReply(*client, ERR_UNKNOWNCOMMAND(nick, cmd));
     }
 }

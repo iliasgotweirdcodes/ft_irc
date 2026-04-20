@@ -46,6 +46,8 @@ public:
     void clientAutontication(Client *client,
                                  const std::string &cmd,
                                  const std::vector<std::string> &params);
+    void handleQuit(Client* client, const std::vector<std::string>& params);
+    void handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params);
     //Channel* getChannel(const std::string& name);
 
     //void createChannel(const std::string& name);

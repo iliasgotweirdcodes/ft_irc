@@ -44,7 +44,7 @@ void Server::init()
     {
         // std::cerr << "socket error\n";
         // exit(EXIT_FAILURE);
-        throw std::runtime_error("socket error\n");
+        throw std::runtime_error("socket error");
     }
 
     int opt = 1;
@@ -61,14 +61,14 @@ void Server::init()
     {
         // std::cerr << "bind failed\n";
         // exit(EXIT_FAILURE);
-        throw std::runtime_error( "bind failed\n");
+        throw std::runtime_error( "bind failed");
     }
 
     if (listen(serverSocket, 10) < 0)
     {
         // std::cerr << "listen failed\n";
         // exit(EXIT_FAILURE);
-        throw std::runtime_error("listen failed\n");
+        throw std::runtime_error("listen failed");
     }
 
     std::cout << "Server started\n";
@@ -222,3 +222,27 @@ void Server::tryRegister(Client& client)
         sendReply(client, RPL_MYINFO(nick, "ircserv", "1.0", "i", "itkol"));
     }
 }
+
+void Server::handleQuit(Client* client, const std::vector<std::string>& params)
+{
+    std::string reason;
+
+    if (params.size() >= 1)
+        reason = params[0];
+    else
+        reason = "Client Quit";
+
+    std::string prefix =
+        client->getNickname() + "!" +
+        client->getUsername() + "@localhost";
+    std::string msg = RPL_QUIT(prefix, reason);
+    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
+    {
+        if (it->second->getFd() != client->getFd())
+            sendReply(*it->second, msg);
+    }
+    std::cout << "QUIT: " << prefix << " reason: " << reason << std::endl;
+    int fd = client->getFd();
+    removeClient(fd);
+}
+
