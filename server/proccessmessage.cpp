@@ -201,7 +201,7 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
 void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
 {
     if (cmd == "QUIT")
-        handleQuit(client, params);
+        handleQuit(client, params); 
     else if (cmd == "KICK")
         cmdKICK(client, params);
     else if (cmd == "INVITE")
@@ -210,6 +210,8 @@ void Server::handlecmds(Client *client,const std::string& cmd, const std::vector
         cmdTOPIC(client, params);
     else if (cmd == "PRIVMSG")
         cmdPRIVMSG(client, params);
+    else if (cmd == "JOIN")
+        cmdJOIN(client, params);
     // else if (cmd == "MODE")
     //     cmdMODE(client, params);
     else
