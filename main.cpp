@@ -1,14 +1,9 @@
 #include "includes/server.hpp"
 #include <iostream>
 
-void f()
-{
-    system("leaks ircserver");
-}
 
 int main(int argc, char **argv)
 {
-    atexit(f);
     if (argc != 3)
     {
         std::cerr << "Usage: ./ircserv <port> <password>" << std::endl;

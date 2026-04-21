@@ -108,7 +108,7 @@ void Server::parseAndexec(Client* client, const std::string& line)
     //     return;
     // }
 
-    if (!client->getAutonticated())
+    if (!client->getRegistered())
     {
         clientAuthentication(client, cmd, params);
         return;
@@ -130,6 +130,7 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
 
     if (cmd == "PASS")
     {
+        //std::cout << "password ::" <<password << std::endl;
         if (client->getPassReceived())
         {
             sendReply(*client, ERR_ALREADYREGISTRED(nick));
@@ -149,7 +150,7 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
             sendReply(*client, ERR_PASSWDMISMATCH(nick));
             return;
         }
-        client->setPassReceived(true);
+        //client->setPassReceived(true);
         //tryRegister(*client);
     }
     else if (cmd == "NICK")

@@ -204,10 +204,9 @@ void Server::tryRegister(Client& client)
 {
     if (client.getPassReceived()
         && !client.getNickname().empty()
-        && !client.getUsername().empty()
-        && !client.getRegistered())
+        && !client.getUsername().empty())
     {
-        std::cout << "fghjkl;" << std::endl;
+        //std::cout << "fghjkl;" << std::endl;
         client.setRegistred(true);
 
         std::string nick;
