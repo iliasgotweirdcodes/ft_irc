@@ -5,7 +5,7 @@
 #include "../includes/replies.hpp"
 
 // KICK <channel> <user> [<comment>]
-void Server::cmdKICK(Client* c, std::vector<std::string>& params)
+void Server::cmdKICK(Client* c, const std::vector<std::string>& params)
 {
     if (!c)
         return;
@@ -17,8 +17,8 @@ void Server::cmdKICK(Client* c, std::vector<std::string>& params)
         return;
     }
 
-    std::string& chanName = params[0];
-    std::string& targetNick = params[1];
+    const std::string& chanName = params[0];
+    const std::string& targetNick = params[1];
 
     std::string reason;
     if(params.size() >= 3 && !params[2].empty())
