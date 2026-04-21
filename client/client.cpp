@@ -1,6 +1,6 @@
 #include "../includes/client.hpp"
 
-Client::Client(int fd) : fd(fd), authenticated(false) {}
+Client::Client(int fd) : fd(fd), authenticated(false), registered(false), passReceived(false) {}
 
 Client::Client(const Client& other) {
     *this = other;
@@ -66,4 +66,69 @@ void Client::authenticate() {
 void Client::sendMessage(const std::string& msg) {
     std::string full = msg + "\r\n";
     send(fd, full.c_str(), full.size(), 0);
+}
+
+bool Client::getRegistered() const
+{
+    return (this->registered);
+}
+
+bool Client::getAutonticated() const
+{
+    return (this->authenticated);
+}
+
+bool Client::getPassReceived() const
+{
+    return (this->passReceived);
+}
+
+void Client::setPassReceived(bool p)
+{
+    this->passReceived = p;
+}
+
+void Client::setAutonticated(bool autonticated)
+{
+    this->authenticated = autonticated;
+}
+
+void Client::setRegistred(bool registred)
+{
+    this->registered = registred;
+}
+
+std::string &Client::get_buffer()
+{
+    return (this->buffer);
+}
+
+void Client::setHostname(const std::string& hostname)
+{
+    this->hostname = hostname;
+}
+
+void Client::setServername(const std::string &servername)
+{
+    this->servername = servername;
+}
+
+void Client::setRealname(const std::string &realname)
+{
+    this->realname = realname;
+}
+
+std::string Client::getHostname() const
+{
+    return (this->hostname);
+}
+
+std::string Client::getServername() const
+{
+    return (this->servername);
+}
+
+std::string Client::getRealname() const
+{
+    return (this->realname);
 }

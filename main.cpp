@@ -1,6 +1,7 @@
 #include "includes/server.hpp"
 #include <iostream>
 
+
 int main(int argc, char **argv)
 {
     if (argc != 3)
@@ -17,6 +18,12 @@ int main(int argc, char **argv)
         std::cerr << "Error: invalid port" << std::endl;
         return 1;
     }
+    if (argv[2][0] == '\0')
+    {
+        std::cout << "Error : empty password " << std::endl;
+        return -1;
+    }
+
 
     Server server(port, password);
 

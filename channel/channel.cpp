@@ -179,7 +179,7 @@ void Channel::removeInvited(Client* client)
 bool Channel::setTopic(Client* client, const std::string& topic)
 {
     if (!client)
-        return;
+        return false;
 
     int fd = client->getFd();
 

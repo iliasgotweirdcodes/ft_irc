@@ -12,8 +12,13 @@ private:
     int fd;
     std::string nickname;
     std::string username;
+    std::string hostname;
+    std::string servername;
+    std::string realname;
     std::string buffer;
     bool authenticated;
+    bool    registered;      // NICK + USER + PASS all done
+    bool    passReceived;
 
 public:
     Client(int fd);
@@ -25,9 +30,22 @@ public:
 
     std::string getNickname() const;
     std::string getUsername() const;
+    std::string getHostname() const;
+    std::string getServername() const;
+    std::string getRealname() const;
+    bool getRegistered() const;
+    bool getAutonticated() const;
+    bool getPassReceived() const;
+    std::string &get_buffer();
 
+    void setRegistred(bool registed);
+    void setPassReceived(bool p_re);
+    void setAutonticated(bool autonticated);
     void setNickname(const std::string& nick);
     void setUsername(const std::string& user);
+    void setHostname(const std::string& hostname);
+    void setServername(const std::string &servername);
+    void setRealname(const std::string &realname);
 
     void appendBuffer(const std::string& data);
     std::string extractMessage(); // Extract full IRC line (\r\n)

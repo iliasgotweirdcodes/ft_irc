@@ -6,7 +6,10 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 SRCS =  \
 main.cpp \
 server/server.cpp \
-client/client.cpp
+client/client.cpp \
+server/proccessmessage.cpp \
+channel/channel.cpp \
+cmds/invite.cpp cmds/kick.cpp cmds/privmsg.cpp cmds/topic.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 
