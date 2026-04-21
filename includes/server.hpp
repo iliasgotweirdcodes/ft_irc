@@ -22,7 +22,7 @@ private:
     std::string password;
     int serverSocket;
 
-    std::map<int, Client*> clients;       // key = socket fd
+    std::map<int, Client *> clients;       // key = socket fd
     std::vector<struct pollfd> fds; 
     //std::map<std::string, Channel*> _channels;
 

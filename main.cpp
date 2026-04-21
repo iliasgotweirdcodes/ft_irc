@@ -1,8 +1,14 @@
 #include "includes/server.hpp"
 #include <iostream>
 
+void f()
+{
+    system("leaks ircserver");
+}
+
 int main(int argc, char **argv)
 {
+    atexit(f);
     if (argc != 3)
     {
         std::cerr << "Usage: ./ircserv <port> <password>" << std::endl;
@@ -17,6 +23,12 @@ int main(int argc, char **argv)
         std::cerr << "Error: invalid port" << std::endl;
         return 1;
     }
+    if (argv[2][0] == '\0')
+    {
+        std::cout << "Error : empty password " << std::endl;
+        return -1;
+    }
+
 
     Server server(port, password);
 

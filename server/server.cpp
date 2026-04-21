@@ -163,7 +163,7 @@ void Server::run()
 
 void Server::handleClientMessage(int fd)
 {
-    char buffer[600];
+    char buffer[512];
     int bytes = recv(fd, buffer, sizeof(buffer) - 1, 0);
 
     if (bytes <= 0)
@@ -207,6 +207,7 @@ void Server::tryRegister(Client& client)
         && !client.getUsername().empty()
         && !client.getRegistered())
     {
+        std::cout << "fghjkl;" << std::endl;
         client.setRegistred(true);
 
         std::string nick;

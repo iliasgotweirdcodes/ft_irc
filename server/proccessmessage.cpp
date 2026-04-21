@@ -89,36 +89,37 @@ void Server::parseAndexec(Client* client, const std::string& line)
         std::cout << " " << params[i];
     std::cout << std::endl;
 
-    if (cmd == "PING")
-    {
-        std::string nick;
+    // if (cmd == "PING")
+    // {
+    //     std::string nick;
 
-        if (client->getNickname().empty())
-            nick = UNREGISTERED_NICK;
-        else
-            nick = client->getNickname();
+    //     if (client->getNickname().empty())
+    //         nick = UNREGISTERED_NICK;
+    //     else
+    //         nick = client->getNickname();
 
-        if (params.size() < 1)
-        {
-            sendReply(*client, ERR_NOORIGIN(nick));
-            return;
-        }
+    //     if (params.size() < 1)
+    //     {
+    //         sendReply(*client, ERR_NOORIGIN(nick));
+    //         return;
+    //     }
 
-        sendReply(*client, RPL_PONG("ircserv", params[0]));
-        return;
-    }
+    //     sendReply(*client, RPL_PONG("ircserv", params[0]));
+    //     return;
+    // }
 
-    if (!client->getRegistered())
+    if (!client->getAutonticated())
     {
         clientAuthentication(client, cmd, params);
         return;
     }
-    handlecmds(client, cmd, params);
+    if (client->getRegistered() == true)
+    {
+        handlecmds(client, cmd, params);
+    }
 }
 
-void Server::clientAuthentication(Client *client,
-                                 const std::string &cmd,
-                                 const std::vector<std::string> &params)
+void Server::clientAuthentication(Client *client, const std::string &cmd, const std::vector<std::string> &params)
 {
     std::string nick;
 
@@ -148,11 +149,16 @@ void Server::clientAuthentication(Client *client,
             sendReply(*client, ERR_PASSWDMISMATCH(nick));
             return;
         }
-
-        tryRegister(*client);
+        client->setPassReceived(true);
+        //tryRegister(*client);
     }
     else if (cmd == "NICK")
     {
+        if (client->getPassReceived() != true)
+        {
+            sendReply(*client, ERR_NOTREGISTERED());
+            return;
+        }
         if (params.size() < 1)
         {
             sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
@@ -160,10 +166,15 @@ void Server::clientAuthentication(Client *client,
         }
 
         client->setNickname(params[0]);
-        tryRegister(*client);
+        //tryRegister(*client);
     }
     else if (cmd == "USER")
     {
+        if (client->getPassReceived() != true)
+        {
+            sendReply(*client, ERR_NOTREGISTERED());
+            return;
+        }
         if (client->getRegistered())
         {
             sendReply(*client, ERR_ALREADYREGISTRED(nick));
@@ -175,12 +186,10 @@ void Server::clientAuthentication(Client *client,
             sendReply(*client, ERR_NEEDMOREPARAMS(nick, "USER"));
             return;
         }
-
         client->setUsername(params[0]);
         client->setHostname(params[1]);
         client->setServername(params[2]);
         client->setRealname(params[3]);
-
         tryRegister(*client);
     }
     else
