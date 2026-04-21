@@ -166,7 +166,7 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
         }
 
         client->setNickname(params[0]);
-        //tryRegister(*client);
+        tryRegister(*client);
     }
     else if (cmd == "USER")
     {

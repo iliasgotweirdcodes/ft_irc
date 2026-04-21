@@ -20,3 +20,6 @@ if (!topic.empty() && topic[0] == ':')
 
 ch->setTopic(c, topic);
 ///
+handel sigpipe in init 
+
+/// close chanels in dectructor 
