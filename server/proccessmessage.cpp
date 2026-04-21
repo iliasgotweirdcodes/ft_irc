@@ -89,25 +89,24 @@ void Server::parseAndexec(Client* client, const std::string& line)
         std::cout << " " << params[i];
     std::cout << std::endl;
 
-    // if (cmd == "PING")
-    // {
-    //     std::string nick;
+    if (cmd == "PING")
+    {
+        std::string nick;
 
-    //     if (client->getNickname().empty())
-    //         nick = UNREGISTERED_NICK;
-    //     else
-    //         nick = client->getNickname();
+        if (client->getNickname().empty())
+            nick = UNREGISTERED_NICK;
+        else
+            nick = client->getNickname();
 
-    //     if (params.size() < 1)
-    //     {
-    //         sendReply(*client, ERR_NOORIGIN(nick));
-    //         return;
-    //     }
+        if (params.size() < 1)
+        {
+            sendReply(*client, ERR_NOORIGIN(nick));
+            return;
+        }
 
-    //     sendReply(*client, RPL_PONG("ircserv", params[0]));
-    //     return;
-    // }
-
+        sendReply(*client, RPL_PONG("ircserv", params[0]));
+        return;
+    }
     if (!client->getRegistered())
     {
         clientAuthentication(client, cmd, params);
