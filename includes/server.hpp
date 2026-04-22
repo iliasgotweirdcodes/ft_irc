@@ -67,6 +67,7 @@ class Server {
         Channel* getChannel(const std::string& name);
         Channel* getOrCreateChannel(const std::string& name);
         void removeChannelIfEmpty(const std::string& name);
+        void handle_nick(Client *client, const std::vector<std::string> &params);
 };
 
 #endif

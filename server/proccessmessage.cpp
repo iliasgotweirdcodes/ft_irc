@@ -129,7 +129,6 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
 
     if (cmd == "PASS")
     {
-        //std::cout << "password ::" <<password << std::endl;
         if (client->getPassReceived())
         {
             sendReply(*client, ERR_ALREADYREGISTRED(nick));
@@ -149,24 +148,10 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
             sendReply(*client, ERR_PASSWDMISMATCH(nick));
             return;
         }
-        //client->setPassReceived(true);
-        //tryRegister(*client);
     }
     else if (cmd == "NICK")
     {
-        if (client->getPassReceived() != true)
-        {
-            sendReply(*client, ERR_NOTREGISTERED());
-            return;
-        }
-        if (params.size() < 1)
-        {
-            sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
-            return;
-        }
-
-        client->setNickname(params[0]);
-        tryRegister(*client);
+        handle_nick(client, params);
     }
     else if (cmd == "USER")
     {
@@ -198,6 +183,28 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
     }
 }
 
+void Server::handle_nick(Client *client, const std::vector<std::string> &params)
+{
+    std::string nick;
+
+    if (client->getNickname().empty())
+        nick = UNREGISTERED_NICK;
+    else
+        nick = client->getNickname();
+     if (client->getPassReceived() != true)
+    {
+        sendReply(*client, ERR_NOTREGISTERED());
+        return;
+    }
+    if (params.size() < 1)
+    {
+        sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
+        return;
+    }
+    client->setNickname(params[0]);
+    tryRegister(*client);
+}
+
 void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
 {
     if (cmd == "QUIT")
@@ -210,6 +217,8 @@ void Server::handlecmds(Client *client,const std::string& cmd, const std::vector
         cmdTOPIC(client, params);
     else if (cmd == "PRIVMSG")
         cmdPRIVMSG(client, params);
+    else if (cmd == "NICK")
+        handle_nick(client, params);
     // else if (cmd == "MODE")
     //     cmdMODE(client, params);
     else
