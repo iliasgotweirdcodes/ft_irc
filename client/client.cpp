@@ -64,7 +64,7 @@ void Client::authenticate() {
 }
 
 void Client::sendMessage(const std::string& msg) {
-    std::string full = msg + "\r\n";
+    std::string full = msg;
     send(fd, full.c_str(), full.size(), 0);
 }
 
