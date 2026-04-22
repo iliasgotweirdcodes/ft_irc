@@ -217,8 +217,8 @@ void Server::handlecmds(Client *client,const std::string& cmd, const std::vector
         cmdTOPIC(client, params);
     else if (cmd == "PRIVMSG")
         cmdPRIVMSG(client, params);
-    else if (cmd == "NICK")
-        handle_nick(client, params);
+    else if (cmd == "JOIN")
+        cmdJOIN(client, params);
     // else if (cmd == "MODE")
     //     cmdMODE(client, params);
     else
