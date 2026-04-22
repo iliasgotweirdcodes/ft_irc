@@ -19,6 +19,7 @@ private:
     bool authenticated;
     bool    registered;      // NICK + USER + PASS all done
     bool    passReceived;
+    std::string host;
 
 public:
     Client(int fd);
@@ -37,6 +38,9 @@ public:
     bool getAutonticated() const;
     bool getPassReceived() const;
     std::string &get_buffer();
+    void setHost(const std::string& h);
+    const std::string& getHost() const;
+
 
     void setRegistred(bool registed);
     void setPassReceived(bool p_re);

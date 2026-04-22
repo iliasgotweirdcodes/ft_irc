@@ -86,8 +86,18 @@ int Server::acceptClient()
         std::cerr << "accept failed\n";
         return -1;
     }
+    char ipbuf[INET_ADDRSTRLEN];
+    const char* res = inet_ntop(AF_INET, &clientAddr.sin_addr, ipbuf, sizeof(ipbuf));
 
-    clients[fd] = new Client(fd);
+    std::string ip;
+    if (res)
+        ip = ipbuf;          // e.g. "127.0.0.1"
+    else
+        ip = "unknown";
+
+    Client* cl = new Client(fd);
+    cl->setHost(ip);         // you need to add this to Client
+    clients[fd] = cl;
 
     std::cout << "Client connected fd=" << fd << "\n";
     return fd;
@@ -251,9 +261,7 @@ void Server::handleQuit(Client* client, const std::vector<std::string>& params)
     else
         reason = "Client Quit";
 
-    std::string prefix =
-        client->getNickname() + "!" +
-        client->getUsername() + "@localhost";
+    std::string prefix = client->getNickname() + "!" + client->getUsername() + "@" + client->getHost();
     std::string msg = RPL_QUIT(prefix, reason);
     for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
     {
@@ -311,7 +319,7 @@ std::string Server::safeNick(Client* c) const
 
 std::string Server::makePrefix(Client* c) const
 {
-    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), "localhost");
+    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), "@" + c->getHost());
 }
 
 Client* Server::getClientByNick(const std::string& nick)
