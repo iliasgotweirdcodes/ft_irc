@@ -207,9 +207,9 @@ void Server::handle_nick(Client *client, const std::vector<std::string> &params)
 
 void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
 {
-    if (cmd == "QUIT")
-        handleQuit(client, params);
-    else if (cmd == "KICK")
+    // if (cmd == "QUIT")
+    //     handleQuit(client, params);
+    if (cmd == "KICK")
         cmdKICK(client, params);
     else if (cmd == "INVITE")
         cmdINVITE(client, params);

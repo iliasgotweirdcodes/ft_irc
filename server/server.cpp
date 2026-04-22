@@ -252,26 +252,26 @@ void Server::tryRegister(Client& client)
     }
 }
 
-void Server::handleQuit(Client* client, const std::vector<std::string>& params)
-{
-    std::string reason;
+// void Server::handleQuit(Client* client, const std::vector<std::string>& params)
+// {
+//     std::string reason;
 
-    if (params.size() >= 1)
-        reason = params[0];
-    else
-        reason = "Client Quit";
+//     if (params.size() >= 1)
+//         reason = params[0];
+//     else
+//         reason = "Client Quit";
 
-    std::string prefix = client->getNickname() + "!" + client->getUsername() + "@" + client->getHost();
-    std::string msg = RPL_QUIT(prefix, reason);
-    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
-    {
-        if (it->second->getFd() != client->getFd())
-            sendReply(*it->second, msg);
-    }
-    std::cout << "QUIT: " << prefix << " reason: " << reason << std::endl;
-    int fd = client->getFd();
-    removeClient(fd);
-}
+//     std::string prefix = client->getNickname() + "!" + client->getUsername() + "@" + client->getHost();
+//     std::string msg = RPL_QUIT(prefix, reason);
+//     for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
+//     {
+//         if (it->second->getFd() != client->getFd())
+//             sendReply(*it->second, msg);
+//     }
+//     std::cout << "QUIT: " << prefix << " reason: " << reason << std::endl;
+//     int fd = client->getFd();git 
+//     removeClient(fd);
+// }
 
 
 
