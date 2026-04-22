@@ -132,3 +132,12 @@ std::string Client::getRealname() const
 {
     return (this->realname);
 }
+
+void Client::setHost(const std::string& h) 
+{ 
+    host = h;
+}
+const std::string& Client::getHost() const 
+{
+    return host;
+}
