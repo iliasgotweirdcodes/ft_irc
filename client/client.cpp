@@ -64,7 +64,7 @@ void Client::authenticate() {
 }
 
 void Client::sendMessage(const std::string& msg) {
-    std::string full = msg + "\r\n";
+    std::string full = msg;
     send(fd, full.c_str(), full.size(), 0);
 }
 
@@ -131,4 +131,13 @@ std::string Client::getServername() const
 std::string Client::getRealname() const
 {
     return (this->realname);
+}
+
+void Client::setHost(const std::string& h) 
+{ 
+    host = h;
+}
+const std::string& Client::getHost() const 
+{
+    return host;
 }

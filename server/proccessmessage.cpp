@@ -1,6 +1,7 @@
 #include "../includes/server.hpp"
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
+#include "../includes/channel.hpp"
 #include <sstream>
 
 void Server::process_message(Client *client)
@@ -129,7 +130,6 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
 
     if (cmd == "PASS")
     {
-        //std::cout << "password ::" <<password << std::endl;
         if (client->getPassReceived())
         {
             sendReply(*client, ERR_ALREADYREGISTRED(nick));
@@ -149,24 +149,10 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
             sendReply(*client, ERR_PASSWDMISMATCH(nick));
             return;
         }
-        //client->setPassReceived(true);
-        //tryRegister(*client);
     }
     else if (cmd == "NICK")
     {
-        if (client->getPassReceived() != true)
-        {
-            sendReply(*client, ERR_NOTREGISTERED());
-            return;
-        }
-        if (params.size() < 1)
-        {
-            sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
-            return;
-        }
-
-        client->setNickname(params[0]);
-        tryRegister(*client);
+        handle_nick(client, params);
     }
     else if (cmd == "USER")
     {
@@ -198,10 +184,91 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
     }
 }
 
+// void Server::handle_nick(Client *client, const std::vector<std::string> &params)
+// {
+//     std::string nick;
+
+//     if (client->getNickname().empty())
+//         nick = UNREGISTERED_NICK;
+//     else
+//         nick = client->getNickname();
+//      if (client->getPassReceived() != true)
+//     {
+//         sendReply(*client, ERR_NOTREGISTERED());
+//         return;
+//     }
+//     if (params.size() < 1)
+//     {
+//         sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
+//         return;
+//     }
+//     client->setNickname(params[0]);
+//     tryRegister(*client);
+//     if (client->getRegistered() == true)
+//     {
+//         for (std::map<int ,Client*>::iterator it = clients.begin(); it != clients.end(); it++)
+//         {
+//             if (Channel::isClientInChannel((*it)->))
+//         }
+//     }
+// }
+
+void Server::handle_nick(Client *client, const std::vector<std::string> &params)
+{
+    std::string nick;
+
+    if (client->getNickname().empty())
+        nick = UNREGISTERED_NICK;
+    else
+        nick = client->getNickname();
+
+    if (!client->getPassReceived())
+    {
+        sendReply(*client, ERR_NOTREGISTERED());
+        return;
+    }
+
+    if (params.size() < 1)
+    {
+        sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
+        return;
+    }
+
+    std::string oldNick = client->getNickname();
+    std::string newNick = params[0];
+
+    if (nicknameExists(newNick))
+    {
+        sendReply(*client, ERR_NICKNAMEINUSE(nick, newNick));
+        return;
+    }
+
+    client->setNickname(newNick);
+    if (!client->getRegistered())
+        tryRegister(*client);
+
+    if (!oldNick.empty())
+    {
+        std::string prefix = oldNick + "!" + client->getUsername() + "@" + client->getHost();
+        std::string msg = RPL_NICK(prefix, newNick);
+        for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); ++it)
+        {
+            Channel *chan = it->second;
+
+            if (chan->isClientInChannel(client->getFd()))
+            {
+                chan->broadcast(msg, client->getFd());
+            }
+        }
+    }
+}
+
 void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
 {
-    if (cmd == "QUIT")
-        handleQuit(client, params);
+    // if (cmd == "QUIT")
+    //     handleQuit(client, params);
+    if (cmd == "NICK")
+        handle_nick(client, params);
     else if (cmd == "KICK")
         cmdKICK(client, params);
     else if (cmd == "INVITE")
@@ -210,6 +277,8 @@ void Server::handlecmds(Client *client,const std::string& cmd, const std::vector
         cmdTOPIC(client, params);
     else if (cmd == "PRIVMSG")
         cmdPRIVMSG(client, params);
+    else if (cmd == "JOIN")
+        cmdJOIN(client, params);
     // else if (cmd == "MODE")
     //     cmdMODE(client, params);
     else

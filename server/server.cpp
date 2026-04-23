@@ -24,6 +24,10 @@ Server::Server(int port, const std::string& password)
 
 Server::~Server()
 {
+    for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); it++)
+        delete it->second;
+    _channels.clear();
+
     for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
     {
         close(it->first);
@@ -86,8 +90,22 @@ int Server::acceptClient()
         std::cerr << "accept failed\n";
         return -1;
     }
+    char ipbuf[INET_ADDRSTRLEN];
+    const char* res = inet_ntop(AF_INET, &clientAddr.sin_addr, ipbuf, sizeof(ipbuf));
 
-    clients[fd] = new Client(fd);
+    std::string ip;
+    if (res)
+        ip = ipbuf;
+    else
+        ip = "unknown";
+
+    Client* cl = new Client(fd);
+    if (!cl)
+    {
+        throw std::runtime_error("error allocation");
+    }
+    cl->setHost(ip);
+    clients[fd] = cl;
 
     std::cout << "Client connected fd=" << fd << "\n";
     return fd;
@@ -95,14 +113,11 @@ int Server::acceptClient()
 
 void Server::removeClient(int fd)
 {
-    // 1) Remove client from all channels FIRST (because channels store Client*)
     for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); )
     {
         Channel* ch = it->second;
         if (ch)
             ch->removeClient(fd);
-
-        // delete channel if empty
         if (ch && ch->isEmpty())
         {
             delete ch;
@@ -242,31 +257,6 @@ void Server::tryRegister(Client& client)
     }
 }
 
-void Server::handleQuit(Client* client, const std::vector<std::string>& params)
-{
-    std::string reason;
-
-    if (params.size() >= 1)
-        reason = params[0];
-    else
-        reason = "Client Quit";
-
-    std::string prefix =
-        client->getNickname() + "!" +
-        client->getUsername() + "@localhost";
-    std::string msg = RPL_QUIT(prefix, reason);
-    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
-    {
-        if (it->second->getFd() != client->getFd())
-            sendReply(*it->second, msg);
-    }
-    std::cout << "QUIT: " << prefix << " reason: " << reason << std::endl;
-    int fd = client->getFd();
-    removeClient(fd);
-}
-
-
-
 // 1) getChannel: returns NULL if not found
 Channel* Server::getChannel(const std::string& name)
 {
@@ -311,7 +301,7 @@ std::string Server::safeNick(Client* c) const
 
 std::string Server::makePrefix(Client* c) const
 {
-    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), "localhost");
+    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), "@" + c->getHost());
 }
 
 Client* Server::getClientByNick(const std::string& nick)
@@ -323,4 +313,14 @@ Client* Server::getClientByNick(const std::string& nick)
             return c;
     }
     return NULL;
+}
+
+bool Server::nicknameExists(const std::string& nick)
+{
+    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
+    {
+        if (it->second->getNickname() == nick)
+            return true;
+    }
+    return false;
 }
