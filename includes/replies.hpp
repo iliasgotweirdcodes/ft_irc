@@ -44,6 +44,10 @@
 #define RPL_CHANNELMODEIS(nick, channel, modes) \
     (std::string(SERVERPREFIX) + " 324 " + (nick) + " " + (channel) + " " + (modes) + POSTFIX)
 
+// 324 RPL_CHANNELMODEIS_PARAMS
+#define RPL_CHANNELMODEIS_PARAMS(nick, channel, modes, params) \
+    (std::string(SERVERPREFIX) + " 324 " + (nick) + " " + (channel) + " " + (modes) + " " + (params) + POSTFIX)
+
 // 331 RPL_NOTOPIC
 #define RPL_NOTOPIC(nick, channel) \
     (std::string(SERVERPREFIX) + " 331 " + (nick) + " " + (channel) + " :No topic is set" + POSTFIX)
@@ -209,7 +213,7 @@
 
 // JOIN
 #define RPL_JOIN(prefix, channel) \
-    (std::string(":") + (prefix) + " JOIN " + (channel) + POSTFIX)
+    (std::string(":") + (prefix) + " JOIN :" + (channel) + POSTFIX)
 
 // PART
 #define RPL_PART(prefix, channel, reason) \
@@ -221,14 +225,18 @@
 
 // QUIT
 #define RPL_QUIT(prefix, reason) \
-    (std::string(":") + (prefix) + " QUIT :Quit: " + (reason) + POSTFIX)
+    (std::string(":") + (prefix) + " QUIT :" + (reason) + POSTFIX)
 
 // KICK
 #define RPL_KICK(prefix, channel, target, reason) \
     (std::string(":") + (prefix) + " KICK " + (channel) + " " + (target) + " :" + (reason) + POSTFIX)
 
-// MODE
-#define RPL_MODE(prefix, target, modes, params) \
+// MODE (no params)
+#define RPL_MODE(prefix, target, modes) \
+    (std::string(":") + (prefix) + " MODE " + (target) + " " + (modes) + POSTFIX)
+
+// MODE (with params)
+#define RPL_MODE_PARAMS(prefix, target, modes, params) \
     (std::string(":") + (prefix) + " MODE " + (target) + " " + (modes) + " " + (params) + POSTFIX)
 
 // INVITE

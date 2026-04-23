@@ -72,6 +72,8 @@ void Server::cmdJOIN(Client* c, const std::vector<std::string>& params)
         if (!ch)
         {
             ch = new Channel(chanName);
+            if (!ch)
+                throw std::runtime_error("bad allocation");
             _channels[chanName] = ch;
             ch->addOperator(c);
         }

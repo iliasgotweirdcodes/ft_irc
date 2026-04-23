@@ -9,7 +9,7 @@ server/server.cpp \
 client/client.cpp \
 server/proccessmessage.cpp \
 channel/channel.cpp \
-cmds/invite.cpp cmds/kick.cpp cmds/privmsg.cpp cmds/topic.cpp cmds/join.cpp
+cmds/invite.cpp cmds/kick.cpp cmds/privmsg.cpp cmds/topic.cpp cmds/join.cpp cmds/mode.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 

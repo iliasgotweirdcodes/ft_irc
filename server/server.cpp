@@ -296,6 +296,8 @@ Channel* Server::getOrCreateChannel(const std::string& name)
         return ch;
 
     ch = new Channel(name);
+    if (!ch)
+        throw std::runtime_error("bad allocation");
     _channels[name] = ch;
     return ch;
 }
@@ -317,13 +319,13 @@ void Server::removeChannelIfEmpty(const std::string& name)
 std::string Server::safeNick(Client* c) const
 {
     if (!c || c->getNickname().empty())
-        return "*";
+        return UNREGISTERED_NICK;
     return c->getNickname();
 }
 
 std::string Server::makePrefix(Client* c) const
 {
-    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), "@" + c->getHost());
+    return CLIENT_PREFIX(c->getNickname(), c->getUsername(), c->getHost());
 }
 
 Client* Server::getClientByNick(const std::string& nick)
