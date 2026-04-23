@@ -95,12 +95,16 @@ int Server::acceptClient()
 
     std::string ip;
     if (res)
-        ip = ipbuf;          // e.g. "127.0.0.1"
+        ip = ipbuf;
     else
         ip = "unknown";
 
     Client* cl = new Client(fd);
-    cl->setHost(ip);         // you need to add this to Client
+    if (!cl)
+    {
+        throw std::runtime_error("error allocation");
+    }
+    cl->setHost(ip);
     clients[fd] = cl;
 
     std::cout << "Client connected fd=" << fd << "\n";
@@ -109,14 +113,11 @@ int Server::acceptClient()
 
 void Server::removeClient(int fd)
 {
-    // 1) Remove client from all channels FIRST (because channels store Client*)
     for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); )
     {
         Channel* ch = it->second;
         if (ch)
             ch->removeClient(fd);
-
-        // delete channel if empty
         if (ch && ch->isEmpty())
         {
             delete ch;
@@ -255,29 +256,6 @@ void Server::tryRegister(Client& client)
         sendReply(client, RPL_MYINFO(nick, "ircserv", "1.0", "i", "itkol"));
     }
 }
-
-// void Server::handleQuit(Client* client, const std::vector<std::string>& params)
-// {
-//     std::string reason;
-
-//     if (params.size() >= 1)
-//         reason = params[0];
-//     else
-//         reason = "Client Quit";
-
-//     std::string prefix = client->getNickname() + "!" + client->getUsername() + "@" + client->getHost();
-//     std::string msg = RPL_QUIT(prefix, reason);
-//     for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
-//     {
-//         if (it->second->getFd() != client->getFd())
-//             sendReply(*it->second, msg);
-//     }
-//     std::cout << "QUIT: " << prefix << " reason: " << reason << std::endl;
-//     int fd = client->getFd();git 
-//     removeClient(fd);
-// }
-
-
 
 // 1) getChannel: returns NULL if not found
 Channel* Server::getChannel(const std::string& name)

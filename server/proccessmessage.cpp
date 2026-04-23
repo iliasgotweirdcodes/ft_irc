@@ -249,11 +249,8 @@ void Server::handle_nick(Client *client, const std::vector<std::string> &params)
 
     if (!oldNick.empty())
     {
-        std::string prefix = oldNick + "!" +
-                             client->getUsername() + "@" + client->getHost();
-
+        std::string prefix = oldNick + "!" + client->getUsername() + "@" + client->getHost();
         std::string msg = RPL_NICK(prefix, newNick);
-
         for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); ++it)
         {
             Channel *chan = it->second;

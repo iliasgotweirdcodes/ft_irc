@@ -54,7 +54,7 @@ class Server {
         void process_message(Client *client);
         void parseAndexec(Client* client, const std::string& line);
         void clientAuthentication(Client *client, const std::string &cmd, const std::vector<std::string> &params);
-        void handleQuit(Client* client, const std::vector<std::string>& params);
+        // void handleQuit(Client* client, const std::vector<std::string>& params);
         void handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params);
         //Channel* getChannel(const std::string& name);
 
