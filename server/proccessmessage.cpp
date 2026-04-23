@@ -1,6 +1,7 @@
 #include "../includes/server.hpp"
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
+#include "../includes/channel.hpp"
 #include <sstream>
 
 void Server::process_message(Client *client)
@@ -183,6 +184,35 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
     }
 }
 
+// void Server::handle_nick(Client *client, const std::vector<std::string> &params)
+// {
+//     std::string nick;
+
+//     if (client->getNickname().empty())
+//         nick = UNREGISTERED_NICK;
+//     else
+//         nick = client->getNickname();
+//      if (client->getPassReceived() != true)
+//     {
+//         sendReply(*client, ERR_NOTREGISTERED());
+//         return;
+//     }
+//     if (params.size() < 1)
+//     {
+//         sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
+//         return;
+//     }
+//     client->setNickname(params[0]);
+//     tryRegister(*client);
+//     if (client->getRegistered() == true)
+//     {
+//         for (std::map<int ,Client*>::iterator it = clients.begin(); it != clients.end(); it++)
+//         {
+//             if (Channel::isClientInChannel((*it)->))
+//         }
+//     }
+// }
+
 void Server::handle_nick(Client *client, const std::vector<std::string> &params)
 {
     std::string nick;
@@ -191,25 +221,58 @@ void Server::handle_nick(Client *client, const std::vector<std::string> &params)
         nick = UNREGISTERED_NICK;
     else
         nick = client->getNickname();
-     if (client->getPassReceived() != true)
+
+    if (!client->getPassReceived())
     {
         sendReply(*client, ERR_NOTREGISTERED());
         return;
     }
+
     if (params.size() < 1)
     {
         sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
         return;
     }
-    client->setNickname(params[0]);
-    tryRegister(*client);
+
+    std::string oldNick = client->getNickname();
+    std::string newNick = params[0];
+
+    if (nicknameExists(newNick))
+    {
+        sendReply(*client, ERR_NICKNAMEINUSE(nick, newNick));
+        return;
+    }
+
+    client->setNickname(newNick);
+    if (!client->getRegistered())
+        tryRegister(*client);
+
+    if (!oldNick.empty())
+    {
+        std::string prefix = oldNick + "!" +
+                             client->getUsername() + "@" + client->getHost();
+
+        std::string msg = RPL_NICK(prefix, newNick);
+
+        for (std::map<std::string, Channel*>::iterator it = _channels.begin(); it != _channels.end(); ++it)
+        {
+            Channel *chan = it->second;
+
+            if (chan->isClientInChannel(client->getFd()))
+            {
+                chan->broadcast(msg, client->getFd());
+            }
+        }
+    }
 }
 
 void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
 {
     // if (cmd == "QUIT")
     //     handleQuit(client, params);
-    if (cmd == "KICK")
+    if (cmd == "NICK")
+        handle_nick(client, params);
+    else if (cmd == "KICK")
         cmdKICK(client, params);
     else if (cmd == "INVITE")
         cmdINVITE(client, params);

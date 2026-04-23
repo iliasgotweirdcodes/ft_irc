@@ -336,3 +336,13 @@ Client* Server::getClientByNick(const std::string& nick)
     }
     return NULL;
 }
+
+bool Server::nicknameExists(const std::string& nick)
+{
+    for (std::map<int, Client*>::iterator it = clients.begin(); it != clients.end(); ++it)
+    {
+        if (it->second->getNickname() == nick)
+            return true;
+    }
+    return false;
+}

@@ -23,7 +23,7 @@ class Server {
         int serverSocket;
 
     std::map<int, Client*> clients;       // key = socket fd
-    std::vector<struct pollfd> fds; 
+    std::vector<struct pollfd> fds;
     std::map<std::string, Channel*> _channels;
 
         // commands :
@@ -68,6 +68,7 @@ class Server {
         Channel* getOrCreateChannel(const std::string& name);
         void removeChannelIfEmpty(const std::string& name);
         void handle_nick(Client *client, const std::vector<std::string> &params);
+        bool nicknameExists(const std::string& nick);
 };
 
 #endif
