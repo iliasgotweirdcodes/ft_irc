@@ -13,9 +13,9 @@ static bool isChannelName(const std::string& s)
 
 static std::string intToString(int x)
 {
-    std::ostringstream oss;
-    oss << x;
-    return oss.str();
+    std::stringstream ss;
+    ss << x;
+    return ss.str();
 }
 
 // Keep output grouped like "+it-klo"
@@ -135,13 +135,19 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
         {
             char m = modeStr[i];
 
-            if (m == '+') { adding = true;  continue; }
-            if (m == '-') { adding = false; continue; }
-
-            if (m == 'i' || m == 't')
+            if (m == '+')
             {
+                adding = true; 
                 continue;
             }
+            if (m == '-')
+            {
+                adding = false;
+                continue;
+            }
+
+            if (m == 'i' || m == 't')
+                continue;
             else if (m == 'k')
             {
                 if (adding)
@@ -196,9 +202,6 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
         }
     }
 
-    // ==========================================================
-    // PASS 2 (APPLY): now it is safe to mutate channel state
-    // ==========================================================
     bool adding = true;
     size_t argIndex = 2;
 
@@ -241,7 +244,8 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
                 ch->setKey(key);
 
                 appendMode(outModes, true, 'k');
-                if (!outParams.empty()) outParams += " ";
+                if (!outParams.empty())
+                    outParams += " ";
                 outParams += key;
 
                 anyChange = true;
@@ -265,7 +269,8 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
                 ch->setUserLimit(limit);
 
                 appendMode(outModes, true, 'l');
-                if (!outParams.empty()) outParams += " ";
+                if (!outParams.empty())
+                    outParams += " ";
                 outParams += limStr;
 
                 anyChange = true;
@@ -281,27 +286,26 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
         {
             std::string opNick = params[argIndex++];
             Client* targetCl = getClientByNick(opNick);
-            // safe: already validated
+
             if (adding)
                 ch->addOperator(targetCl);
             else
                 ch->removeOperator(targetCl->getFd());
 
             appendMode(outModes, adding, 'o');
-            if (!outParams.empty()) outParams += " ";
+            if (!outParams.empty())
+                outParams += " ";
             outParams += opNick;
 
             anyChange = true;
         }
-        // no "else" here: unknown mode already validated in pass 1
     }
 
     if (!anyChange)
         return;
 
-    std::string prefix = makePrefix(c);
     if (outParams.empty())
-        ch->broadcast(RPL_MODE(prefix, target, outModes), -1);
+        ch->broadcast(RPL_MODE(makePrefix(c), target, outModes), -1);
     else
-        ch->broadcast(RPL_MODE_PARAMS(prefix, target, outModes, outParams), -1);
+        ch->broadcast(RPL_MODE_PARAMS(makePrefix(c), target, outModes, outParams), -1);
 }
