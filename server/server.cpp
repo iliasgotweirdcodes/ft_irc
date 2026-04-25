@@ -43,12 +43,11 @@ void Server::init()
 {
     signal(SIGINT, signalHandler);
     signal(SIGQUIT, signalHandler);
+    signal(SIGPIPE, SIG_IGN);
 
     serverSocket = socket(AF_INET, SOCK_STREAM, 0);
     if (serverSocket < 0)
     {
-        // std::cerr << "socket error\n";
-        // exit(EXIT_FAILURE);
         throw std::runtime_error("socket error");
     }
 
@@ -64,15 +63,11 @@ void Server::init()
 
     if (bind(serverSocket, (sockaddr*)&serverAddr, sizeof(serverAddr)) < 0)
     {
-        // std::cerr << "bind failed\n";
-        // exit(EXIT_FAILURE);
-        throw std::runtime_error( "bind failed");
+        throw std::runtime_error("bind failed");
     }
 
     if (listen(serverSocket, 10) < 0)
     {
-        // std::cerr << "listen failed\n";
-        // exit(EXIT_FAILURE);
         throw std::runtime_error("listen failed");
     }
 
@@ -240,7 +235,6 @@ void Server::tryRegister(Client& client)
         && !client.getNickname().empty()
         && !client.getUsername().empty())
     {
-        //std::cout << "fghjkl;" << std::endl;
         client.setRegistred(true);
 
         std::string nick;
@@ -257,7 +251,6 @@ void Server::tryRegister(Client& client)
     }
 }
 
-// 1) getChannel: returns NULL if not found
 Channel* Server::getChannel(const std::string& name)
 {
     std::map<std::string, Channel*>::iterator it = _channels.find(name);
@@ -266,7 +259,6 @@ Channel* Server::getChannel(const std::string& name)
     return it->second;
 }
 
-// 2) getOrCreateChannel: creates if missing
 Channel* Server::getOrCreateChannel(const std::string& name)
 {
     Channel* ch = getChannel(name);
@@ -278,7 +270,6 @@ Channel* Server::getOrCreateChannel(const std::string& name)
     return ch;
 }
 
-// 3) removeChannelIfEmpty: delete channel object if no members
 void Server::removeChannelIfEmpty(const std::string& name)
 {
     std::map<std::string, Channel*>::iterator it = _channels.find(name);
