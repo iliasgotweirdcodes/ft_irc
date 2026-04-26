@@ -6,6 +6,7 @@
 #include <unistd.h>
 #include <sys/socket.h>
 #include <string>
+#include <iostream>
 
 class Client {
 private:

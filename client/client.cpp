@@ -63,8 +63,12 @@ void Client::authenticate() {
     authenticated = true;
 }
 
-void Client::sendMessage(const std::string& msg) {
-    send(fd, msg.c_str(), msg.size(), 0);
+void Client::sendMessage(const std::string& msg)
+{
+    if (send(fd, msg.c_str(), msg.size(), 0) < 0)
+    {
+        std::cerr << "send failed" << std::endl;
+    }
 }
 
 bool Client::getRegistered() const
