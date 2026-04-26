@@ -71,8 +71,6 @@ public:
     // actions
     void broadcast(const std::string& msg, int senderFd);
 
-    void kick(Client* target, Client* by, const std::string& reason);
-
     // join logic
     JoinResult canJoin(Client* client, const std::string& key) const;
 

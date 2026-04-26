@@ -206,20 +206,6 @@ void Channel::broadcast(const std::string& msg, int senderFd)
     }
 }
 
-void Channel::kick(Client* target, Client* by, const std::string& /*reason*/) 
-{
-    if (!target || !by)
-        return;
-
-    if (!isOperator(by->getFd()))
-        return;
-
-    if (!isClientInChannel(target->getFd()))
-        return;
-
-    removeClient(target->getFd());
-}
-
 JoinResult Channel::canJoin(Client* client, const std::string& key) const
 {
     if (!client)
