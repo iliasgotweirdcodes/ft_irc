@@ -49,11 +49,20 @@ static std::string buildModeFlags(const Channel* ch)
 
 static std::string buildModeParams(const Channel* ch)
 {
-    if (ch->getUserLimit() > 0)
-        return intToString(ch->getUserLimit());
-    return "";
-}
+    std::string p;
 
+    // params must follow the order of mode letters in buildModeFlags(): ...k l
+    if (!ch->getKey().empty())
+        p += ch->getKey();
+
+    if (ch->getUserLimit() > 0)
+    {
+        if (!p.empty())
+            p += " ";
+        p += intToString(ch->getUserLimit());
+    }
+    return p;
+}
 
 // MODE <channel> [<modes> [params...]]
 void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
@@ -61,9 +70,8 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
     if (!c)
         return;
 
-    std::string nick = safeNick(c);
+    const std::string nick = safeNick(c);
 
-    // MODE needs at least a target
     if (params.size() < 1 || params[0].empty())
     {
         c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
@@ -72,7 +80,7 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
 
     const std::string target = params[0];
 
-    // ft_irc: handle channel modes only
+    // ft_irc: channel modes only
     if (!isChannelName(target))
     {
         c->sendMessage(ERR_UNKNOWNCOMMAND(nick, "MODE"));
@@ -91,8 +99,8 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
     // --------------------
     if (params.size() == 1)
     {
-        std::string flags = buildModeFlags(ch);
-        std::string p = buildModeParams(ch);
+        const std::string flags = buildModeFlags(ch);
+        const std::string p = buildModeParams(ch);
 
         if (p.empty())
             c->sendMessage(RPL_CHANNELMODEIS(nick, target, flags));
@@ -124,84 +132,6 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
 
     const std::string modeStr = params[1];
 
-    // ==========================================================
-    // PASS 1 (VALIDATION ONLY): prevent partial application
-    // ==========================================================
-    {
-        bool adding = true;
-        size_t argIndex = 2;
-
-        for (size_t i = 0; i < modeStr.size(); ++i)
-        {
-            char m = modeStr[i];
-
-            if (m == '+')
-            {
-                adding = true; 
-                continue;
-            }
-            if (m == '-')
-            {
-                adding = false;
-                continue;
-            }
-
-            if (m == 'i' || m == 't')
-                continue;
-            else if (m == 'k')
-            {
-                if (adding)
-                {
-                    if (argIndex >= params.size())
-                    {
-                        c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
-                        return;
-                    }
-                    argIndex++; // consume key
-                }
-            }
-            else if (m == 'l')
-            {
-                if (adding)
-                {
-                    if (argIndex >= params.size())
-                    {
-                        c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
-                        return;
-                    }
-                    argIndex++; // consume limit
-                }
-            }
-            else if (m == 'o')
-            {
-                if (argIndex >= params.size())
-                {
-                    c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
-                    return;
-                }
-
-                std::string opNick = params[argIndex++];
-
-                Client* targetCl = getClientByNick(opNick);
-                if (!targetCl)
-                {
-                    c->sendMessage(ERR_NOSUCHNICK(nick, opNick));
-                    return;
-                }
-                if (!ch->isClientInChannel(targetCl->getFd()))
-                {
-                    c->sendMessage(ERR_USERNOTINCHANNEL(nick, opNick, target));
-                    return;
-                }
-            }
-            else
-            {
-                c->sendMessage(ERR_UNKNOWNMODE(nick, std::string(1, m)));
-                return;
-            }
-        }
-    }
-
     bool adding = true;
     size_t argIndex = 2;
 
@@ -211,43 +141,56 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
 
     for (size_t i = 0; i < modeStr.size(); ++i)
     {
-        char m = modeStr[i];
+        const char m = modeStr[i];
 
         if (m == '+')
-        {
-            adding = true; 
-            continue;
-        }
-        if (m == '-')
-        {
-            adding = false;
+        { 
+            adding = true;  
             continue; 
         }
+        if (m == '-')
+        { 
+            adding = false; 
+            continue;
+        }
 
+        // --------------------
+        // Simple flags: i / t
+        // --------------------
         if (m == 'i')
         {
             ch->setInviteOnly(adding);
             appendMode(outModes, adding, 'i');
             anyChange = true;
+            continue;
         }
-        else if (m == 't')
+        if (m == 't')
         {
             ch->setTopicRestricted(adding);
             appendMode(outModes, adding, 't');
             anyChange = true;
+            continue;
         }
-        else if (m == 'k')
+
+        // --------------------
+        // Key: k
+        // +k needs a parameter, -k does not
+        // --------------------
+        if (m == 'k')
         {
             if (adding)
             {
-                std::string key = params[argIndex++];
+                if (argIndex >= params.size())
+                {
+                    c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
+                    break; // cannot continue safely
+                }
+                const std::string key = params[argIndex++];
                 ch->setKey(key);
 
                 appendMode(outModes, true, 'k');
-                if (!outParams.empty())
-                    outParams += " ";
+                if (!outParams.empty()) outParams += " ";
                 outParams += key;
-
                 anyChange = true;
             }
             else
@@ -256,12 +199,23 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
                 appendMode(outModes, false, 'k');
                 anyChange = true;
             }
+            continue;
         }
-        else if (m == 'l')
+
+        // --------------------
+        // Limit: l
+        // +l needs a parameter, -l does not
+        // --------------------
+        if (m == 'l')
         {
             if (adding)
             {
-                std::string limStr = params[argIndex++];
+                if (argIndex >= params.size())
+                {
+                    c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
+                    break; // cannot continue safely
+                }
+                const std::string limStr = params[argIndex++];
                 int limit = std::atoi(limStr.c_str());
                 if (limit <= 0)
                     limit = 0;
@@ -269,10 +223,8 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
                 ch->setUserLimit(limit);
 
                 appendMode(outModes, true, 'l');
-                if (!outParams.empty())
-                    outParams += " ";
+                if (!outParams.empty()) outParams += " ";
                 outParams += limStr;
-
                 anyChange = true;
             }
             else
@@ -281,11 +233,34 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
                 appendMode(outModes, false, 'l');
                 anyChange = true;
             }
+            continue;
         }
-        else if (m == 'o')
+
+        // --------------------
+        // Operator: o
+        // +o/-o needs a nick parameter
+        // --------------------
+        if (m == 'o')
         {
-            std::string opNick = params[argIndex++];
+            if (argIndex >= params.size())
+            {
+                c->sendMessage(ERR_NEEDMOREPARAMS(nick, "MODE"));
+                break; // cannot continue safely
+            }
+
+            const std::string opNick = params[argIndex++];
+
             Client* targetCl = getClientByNick(opNick);
+            if (!targetCl)
+            {
+                c->sendMessage(ERR_NOSUCHNICK(nick, opNick));
+                continue; // consume arg, but do not apply mode
+            }
+            if (!ch->isClientInChannel(targetCl->getFd()))
+            {
+                c->sendMessage(ERR_USERNOTINCHANNEL(nick, opNick, target));
+                continue; // consume arg, but do not apply mode
+            }
 
             if (adding)
                 ch->addOperator(targetCl);
@@ -293,12 +268,17 @@ void Server::cmdMODE(Client* c, const std::vector<std::string>& params)
                 ch->removeOperator(targetCl->getFd());
 
             appendMode(outModes, adding, 'o');
-            if (!outParams.empty())
-                outParams += " ";
+            if (!outParams.empty()) outParams += " ";
             outParams += opNick;
-
             anyChange = true;
+            continue;
         }
+
+        // --------------------
+        // Unknown mode letter: report error, keep going
+        // --------------------
+        c->sendMessage(ERR_UNKNOWNMODE(nick, std::string(1, m)));
+        // continue;
     }
 
     if (!anyChange)
