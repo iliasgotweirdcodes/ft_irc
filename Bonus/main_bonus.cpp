@@ -4,7 +4,7 @@
 
 int main()
 {
-    QuizBot bot("127.10.0.1", 8888, "pp");
+    QuizBot bot("127.0.0.1", 5000, "p");
     bot.run();
     // std::string msg;
     // std::string nick = "alice";
