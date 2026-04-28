@@ -1,0 +1,35 @@
+France|Paris
+Morocco|Rabat
+Spain|Madrid
+Portugal|Lisbon
+Italy|Rome
+Germany|Berlin
+United Kingdom|London
+United States|Washington
+Canada|Ottawa
+Brazil|Brasilia
+Argentina|Buenos Aires
+Mexico|Mexico City
+Japan|Tokyo
+China|Beijing
+South Korea|Seoul
+India|New Delhi
+Australia|Canberra
+Egypt|Cairo
+Turkey|Ankara
+Russia|Moscow
+Saudi Arabia|Riyadh
+Algeria|Algiers
+Tunisia|Tunis
+Nigeria|Abuja
+South Africa|Pretoria
+Greece|Athens
+Netherlands|Amsterdam
+Belgium|Brussels
+Switzerland|Bern
+Sweden|Stockholm
+Norway|Oslo
+Finland|Helsinki
+Denmark|Copenhagen
+Poland|Warsaw
+Ukraine|Kyiv
