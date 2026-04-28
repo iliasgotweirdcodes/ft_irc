@@ -11,20 +11,22 @@
 #include <cstring>
 #include <arpa/inet.h>
 #include <sys/socket.h>
+#include "../Bonus/QuizBot.hpp"
 
 
 class Client;
 class Channel;
+class QuizBot;
 
 class Server {
     private:
         int port;
         std::string password;
         int serverSocket;
-
-    std::map<int, Client*> clients;       // key = socket fd
-    std::vector<struct pollfd> fds; 
-    std::map<std::string, Channel*> _channels;
+        QuizBot _quizbot;
+        std::map<int, Client*> clients;       // key = socket fd
+        std::vector<struct pollfd> fds;
+        std::map<std::string, Channel*> _channels;
 
         // commands :
         void cmdTOPIC(Client* c, const std::vector<std::string>& params);
@@ -54,19 +56,23 @@ class Server {
         void process_message(Client *client);
         void parseAndexec(Client* client, const std::string& line);
         void clientAuthentication(Client *client, const std::string &cmd, const std::vector<std::string> &params);
-        void handleQuit(Client* client, const std::vector<std::string>& params);
+        // void handleQuit(Client* client, const std::vector<std::string>& params);
         void handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params);
+        static std::string get_ip_add(void);
         //Channel* getChannel(const std::string& name);
 
         void handleClientMessage(int fd); // Read + process client input
         //Channel* getChannel(const std::string& name);
 
         //void createChannel(const std::string& name);
-
+        static int get_port(void);
+        //static std::string get_password(void);
         //channel methods
         Channel* getChannel(const std::string& name);
         Channel* getOrCreateChannel(const std::string& name);
         void removeChannelIfEmpty(const std::string& name);
+        void handle_nick(Client *client, const std::vector<std::string> &params);
+        bool nicknameExists(const std::string& nick);
 };
 
 #endif
