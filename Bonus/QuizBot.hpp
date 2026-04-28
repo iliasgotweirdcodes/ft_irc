@@ -7,9 +7,9 @@
 class QuizBot
 {
 private:
-    int         socketFd;
+    int socketFd;
     std::string host;
-    int         port;
+    int port;
     std::string password;
 
     std::string nick;
@@ -19,8 +19,10 @@ private:
 
     std::string currentCountry;
     std::string currentAnswer;
-    bool active;
 
+    bool active;
+    bool gameStarted;
+    int playerCount;
 
     void loadDB(const std::string& file);
 
@@ -30,9 +32,10 @@ public:
 
     void connectToServer();
     void sendMsg(const std::string& msg);
-    void handleServerMessage(const std::string& msg);
+
     std::string startQuiz();
     std::string checkAnswer(const std::string& nick, const std::string& msg);
+
     void run();
 };
 

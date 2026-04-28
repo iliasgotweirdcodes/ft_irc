@@ -615,27 +615,27 @@ void Server::handlecmds(Client *client,const std::string& cmd, const std::vector
         cmdTOPIC(client, params);
     else if (cmd == "PRIVMSG")
     {
-        if (params.size() < 2)
-            return;
+        // if (params.size() < 2)
+        //     return;
 
-        std::string channel = params[0];
-        std::string msg = params[1];
+        // std::string channel = params[0];
+        // std::string msg = params[1];
 
-        // 👉 Call bot on EVERY message
-        std::string response;
-        _quizbot.run();
-        if (msg == "quiz")
-            response = _quizbot.startQuiz();
-        else
-            response = _quizbot.checkAnswer(client->getNickname(), msg);
+        // // 👉 Call bot on EVERY message
+        // std::string response;
+        // _quizbot.run();
+        // if (msg == "quiz")
+        //     response = _quizbot.startQuiz();
+        // else
+        //     response = _quizbot.checkAnswer(client->getNickname(), msg);
 
-        // 👉 If bot has something to say → send it
-        if (!response.empty())
-        {
-            Channel* ch = getChannel(channel);
-            if (ch)
-                ch->broadcast("QuizBot: " + response, -1);
-        }
+        // // 👉 If bot has something to say → send it
+        // if (!response.empty())
+        // {
+        //     Channel* ch = getChannel(channel);
+        //     if (ch)
+        //         ch->broadcast("QuizBot: " + response, -1);
+        // }
         cmdPRIVMSG(client, params);
     }
     else if (cmd == "JOIN")
