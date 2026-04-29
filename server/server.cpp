@@ -15,7 +15,7 @@ static void signalHandler(int)
     g_running = false;
 }
 
-Server::Server(int port, const std::string& password) : _quizbot(get_ip_add() , port, password)
+Server::Server(int port, const std::string& password)
 {
     this->password = password;
     this->port = port;

@@ -1,41 +1,27 @@
 #include <iostream>
+#include <cstdlib>
 #include "QuizBot.hpp"
-#include "../includes/server.hpp"
 
-int main()
+
+int main(int ac, char** av)
 {
-    QuizBot bot("127.0.0.1", 5000, "p");
+    if (ac != 4)
+    {
+        std::cerr << "Usage: " << av[0] << " <host> <port> <password>\n" << "Example: " << av[0] << " 127.0.0.1 6666 p\n";
+        return 1;
+    }
+
+    std::string host = av[1];
+    int port = std::atoi(av[2]);
+    std::string pass = av[3];
+
+    if (port <= 0 || port > 65535)
+    {
+        std::cerr << "Error: invalid port" << std::endl;
+        return 1;
+    }
+
+    QuizBot bot(host, port, pass);
     bot.run();
-    // std::string msg;
-    // std::string nick = "alice";
-
-    // std::cout << "=== QuizBot Test ===" << std::endl;
-    // std::cout << "Commands:" << std::endl;  
-    // std::cout << "  !quiz start" << std::endl;
-    // std::cout << "  or type answers directly" << std::endl;
-    // std::cout << "====================" << std::endl;
-
-    // while (1)
-    // {
-    //     std::cout << nick << " > ";
-    //     std::getline(std::cin, msg);
-
-    //     if (msg == "exit")
-    //         break;
-
-    //     std::string reply;
-
-    //     // start quiz
-    //     if (msg == "!quiz start")
-    //         reply = bot.startQuiz();
-    //     else
-    //         reply = bot.checkAnswer(nick, msg);
-
-    //     if (!reply.empty())
-    //         std::cout << "BOT: " << reply << std::endl;
-    //     else
-    //         std::cout << "(no response)" << std::endl;
-    // }
-
     return 0;
 }
