@@ -23,3 +23,72 @@ ch->setTopic(c, topic);
 handel sigpipe in init 
 
 /// close chanels in dectructor 
+
+
+To ensure your `README.md` renders beautifully in environments like GitHub or VS Code, you should ensure your table syntax is perfectly aligned and that your citations are properly formatted.
+
+Below is your refined `README.md`. I have standardized the table formatting, ensured the markdown is compliant, and cleaned up the citation formatting to make it professional and readable.
+
+***
+
+# README: Understanding `ft_irc` Server Initialization
+
+This document provides a low-level summary of the initialization sequence in your `ft_irc` server project. It bridges the gap between your C++ code and the underlying Linux kernel operations, as described in *The Linux Programming Interface* (TLPI).
+
+## Overview
+The `Server::init()` function serves as the entry point for establishing a TCP communication endpoint. While your C++ code appears to execute a series of high-level commands, you are actually orchestrating a sequence of system calls that instruct the Linux kernel to allocate resources and configure the network stack on your behalf. [Reference: ops.tips](https://ops.tips/blog/how-linux-creates-sockets/)
+
+## The Kernel's Socket Architecture
+In Linux, a "socket" is not a single entity, but a tiered architecture that separates your interface from the networking logic: [Reference: linux-kernel-labs](https://linux-kernel-labs.github.io/refs/heads/master/so2/lab10-networking.html)
+
+- **`struct socket` (Interface Layer):** This is the user-facing "socket object". It acts as the generic interface for BSD-style socket operations. When you perform operations like `bind()`, `listen()`, or `close()`, the kernel interacts with this structure first.
+- **`struct sock` (Protocol Layer):** This is the low-level representation where the "real" networking happens. It holds the actual state of the connection—such as TCP sequence numbers, congestion control data, and the state machine (e.g., `LISTEN`, `ESTABLISHED`). [Reference: linuxvox](https://linuxvox.com/blog/where-is-the-linux-socket-implementation/)
+
+## Step-by-Step Kernel Interaction
+
+### 1. Signal Configuration
+By invoking `signal()`, you modify how your process reacts to hardware or user-generated interrupts. [Reference: devpost](https://devpost.com/software/ft_irc-42-cursus)
+- **SIGINT/SIGQUIT:** You map these to a custom handler, allowing your server to perform a clean teardown.
+- **SIGPIPE:** You ignore this to prevent the server from crashing if a client disconnects unexpectedly.
+
+### 2. Socket Creation
+`socket(AF_INET, SOCK_STREAM, 0)` is the primary request for a new communication resource. [Reference: sciencedirect](https://www.sciencedirect.com/topics/computer-science/socket-system-call)
+- **Transition:** Your CPU transitions into kernel mode via a software interrupt (e.g., `syscall`). [Reference: linux.it](https://www.linux.it/~rubini/docs/ksys/)
+- **Allocation:** The kernel allocates the tiered `socket`/`sock` structures and returns an integer file descriptor (FD) to your process.
+
+### 3. Socket Options and Binding
+- **SO_REUSEADDR:** Using `setsockopt` allows the kernel to override the "TIME_WAIT" restriction, permitting immediate binding to a recently closed port. [Reference: geeksforgeeks](https://www.geeksforgeeks.org/cpp/socket-programming-in-cpp/)
+- **Binding:** `bind()` maps your FD to a specific IP address and port in the kernel’s internal networking structures. [Reference: stackoverflow](https://stackoverflow.com/questions/14424378/socket-programming-bind-system-call)
+
+### 4. Listening
+The `listen()` call transitions the socket to a "listening" state. The kernel now marks this socket as a passive endpoint and manages a backlog queue to track pending TCP handshakes. [Reference: linux.it](https://www.linux.it/~rubini/docs/ksys/)
+
+## Summary Table of Concepts
+
+| Component | Role in Your Code | Role in the Kernel |
+| :--- | :--- | :--- |
+| **File Descriptor** | An integer handle for operations | Index in the process's file table |
+| **`struct socket`** | Interface for socket calls | Generic interface layer |
+| **`struct sock`** | Hidden from application | TCP state machine and buffers |
+| **`poll()`/`select()`** | Used for non-blocking I/O | Monitors the kernel's wait queues |
+| **`bind()`** | Associates a port to a socket | Reserves a port in the net-stack |
+
+## Kernel Role of Server::init
+
+Every system call triggers a transition from user mode to kernel mode via a software interrupt, allowing the kernel to handle privileged networking tasks securely.
+
+| System Call | Kernel’s Primary Responsibility |
+| :--- | :--- |
+| **signal** | Updates the process signal disposition table in the kernel PCB |
+| **socket** | Allocates kernel memory structures and returns an FD index |
+| **setsockopt** | Modifies configuration flags within the network stack |
+| **bind** | Validates port availability and registers ownership in the net-stack |
+| **listen** | Transitions socket state to `LISTEN` and allocates memory for the backlog |
+| **poll** | Monitors wait queues and manages process scheduling (sleep/wake) |
+
+***
+
+### Pro-Tips for Formatting:
+1.  **Alignment:** In the markdown table, ensure the pipe characters `|` align vertically in your editor. It makes the raw file much easier to read.
+2.  **Links:** Always place your link in brackets `[]` followed by the URL in parentheses `()`.
+3.  **Consistency:** Keep your header levels (`##`, `###`) consistent. This creates the automatic Table of Contents that tools like GitHub generate for you.
