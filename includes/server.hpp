@@ -11,7 +11,6 @@
 #include <cstring>
 #include <arpa/inet.h>
 #include <sys/socket.h>
-#include "../Bonus/QuizBot.hpp"
 
 
 class Client;
@@ -23,7 +22,6 @@ class Server {
         int port;
         std::string password;
         int serverSocket;
-        QuizBot _quizbot;
         std::map<int, Client*> clients;       // key = socket fd
         std::vector<struct pollfd> fds;
         std::map<std::string, Channel*> _channels;

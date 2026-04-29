@@ -1,4 +1,4 @@
-France|Paris
+France|Marseille
 Morocco|Rabat
 Spain|Madrid
 Portugal|Lisbon
@@ -33,3 +33,88 @@ Finland|Helsinki
 Denmark|Copenhagen
 Poland|Warsaw
 Ukraine|Kyiv
+Ireland|Dublin
+Iceland|Reykjavik
+Austria|Vienna
+Czech Republic|Prague
+Slovakia|Bratislava
+Hungary|Budapest
+Romania|Bucharest
+Bulgaria|Sofia
+Serbia|Belgrade
+Croatia|Zagreb
+Slovenia|Ljubljana
+Bosnia and Herzegovina|Sarajevo
+Montenegro|Podgorica
+North Macedonia|Skopje
+Albania|Tirana
+Lithuania|Vilnius
+Latvia|Riga
+Estonia|Tallinn
+Belarus|Minsk
+Moldova|Chisinau
+Georgia|Tbilisi
+Armenia|Yerevan
+Azerbaijan|Baku
+Palestine|Jerusalem
+Jordan|Amman
+Lebanon|Beirut
+Syria|Damascus
+Iraq|Baghdad
+Iran|Tehran
+United Arab Emirates|Abu Dhabi
+Qatar|Doha
+Kuwait|Kuwait City
+Oman|Muscat
+Yemen|Sanaa
+Pakistan|Islamabad
+Afghanistan|Kabul
+Bangladesh|Dhaka
+Sri Lanka|Sri Jayawardenepura Kotte
+Nepal|Kathmandu
+Bhutan|Thimphu
+Myanmar|Naypyidaw
+Thailand|Bangkok
+Vietnam|Hanoi
+Cambodia|Phnom Penh
+Laos|Vientiane
+Malaysia|Kuala Lumpur
+Singapore|Singapore
+Indonesia|Jakarta
+Philippines|Manila
+Mongolia|Ulaanbaatar
+New Zealand|Wellington
+Chile|Santiago
+Peru|Lima
+Colombia|Bogota
+Venezuela|Caracas
+Ecuador|Quito
+Bolivia|Sucre
+Paraguay|Asuncion
+Uruguay|Montevideo
+Cuba|Havana
+Dominican Republic|Santo Domingo
+Haiti|Port-au-Prince
+Jamaica|Kingston
+Panama|Panama City
+Costa Rica|San Jose
+Guatemala|Guatemala City
+Honduras|Tegucigalpa
+El Salvador|San Salvador
+Nicaragua|Managua
+Kenya|Nairobi
+Ethiopia|Addis Ababa
+Ghana|Accra
+Senegal|Dakar
+Ivory Coast|Yamoussoukro
+Cameroon|Yaounde
+Uganda|Kampala
+Tanzania|Dodoma
+Angola|Luanda
+Zimbabwe|Harare
+Zambia|Lusaka
+Mozambique|Maputo
+Madagascar|Antananarivo
+Sudan|Khartoum
+Somalia|Mogadishu
+Libya|Tripoli
