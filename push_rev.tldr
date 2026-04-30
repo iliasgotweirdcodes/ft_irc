@@ -48,86 +48,6 @@
 			"typeName": "page"
 		},
 		{
-			"id": "pointer:pointer",
-			"typeName": "pointer",
-			"x": 955.2017822265625,
-			"y": 2780.0930358788823,
-			"lastActivityTimestamp": 1777568727944,
-			"meta": {}
-		},
-		{
-			"followingUserId": null,
-			"opacityForNextShape": 1,
-			"stylesForNextShape": {
-				"tldraw:geo": "rectangle",
-				"tldraw:color": "light-red",
-				"tldraw:size": "s"
-			},
-			"brush": null,
-			"scribbles": [],
-			"cursor": {
-				"type": "default",
-				"rotation": 0
-			},
-			"isFocusMode": false,
-			"exportBackground": true,
-			"isDebugMode": false,
-			"isToolLocked": false,
-			"screenBounds": {
-				"x": 0,
-				"y": 0,
-				"w": 1864.1666259765625,
-				"h": 1018.3333129882812
-			},
-			"insets": [
-				false,
-				false,
-				true,
-				false
-			],
-			"zoomBrush": null,
-			"isGridMode": false,
-			"isPenMode": false,
-			"chatMessage": "",
-			"isChatting": false,
-			"highlightedUserIds": [],
-			"isFocused": true,
-			"devicePixelRatio": 2.4000000953674316,
-			"isCoarsePointer": false,
-			"isHoveringCanvas": true,
-			"openMenus": [],
-			"isChangingStyle": false,
-			"isReadonly": false,
-			"meta": {},
-			"duplicateProps": null,
-			"id": "instance:instance",
-			"currentPageId": "page:page",
-			"typeName": "instance"
-		},
-		{
-			"editingShapeId": "shape:gh7Rth1OfgJ1eOAu5-hs-",
-			"croppingShapeId": null,
-			"selectedShapeIds": [
-				"shape:gh7Rth1OfgJ1eOAu5-hs-"
-			],
-			"hoveredShapeId": null,
-			"erasingShapeIds": [],
-			"hintingShapeIds": [],
-			"focusedGroupId": null,
-			"meta": {},
-			"id": "instance_page_state:page:page",
-			"pageId": "page:page",
-			"typeName": "instance_page_state"
-		},
-		{
-			"x": 0,
-			"y": -2075.6399108788823,
-			"z": 1,
-			"meta": {},
-			"id": "camera:page:page",
-			"typeName": "camera"
-		},
-		{
 			"x": 378.93560791015625,
 			"y": 85.3222885131836,
 			"rotation": 0,
@@ -138,7 +58,7 @@
 			"type": "geo",
 			"props": {
 				"w": 270.92767333984375,
-				"h": 3342.454719213867,
+				"h": 7667.87100145872,
 				"geo": "rectangle",
 				"color": "black",
 				"labelColor": "black",
@@ -311,7 +231,7 @@
 				"scale": 1
 			},
 			"parentId": "page:page",
-			"index": "a7m3v",
+			"index": "a8jGp",
 			"typeName": "shape"
 		},
 		{
@@ -319,13 +239,13 @@
 			"id": "binding:fh2l-9hNEValBJJjG-Qo_",
 			"type": "arrow",
 			"fromId": "shape:mSQky9I0fFPlT5tXbMpx3",
-			"toId": "shape:8zbH62w_uML4oZqpjkSPG",
+			"toId": "shape:JWb__8eUtc3CshmKqGphQ",
 			"props": {
 				"isPrecise": true,
 				"isExact": false,
 				"normalizedAnchor": {
-					"x": 0.5014509824971082,
-					"y": 0.2538246493333177
+					"x": 0.5,
+					"y": 0.5
 				},
 				"terminal": "end"
 			},
@@ -546,8 +466,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 509.04620361328125,
-			"y": 636.6135418361,
+			"x": 507.8710632324219,
+			"y": 532.9416668361,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -562,12 +482,12 @@
 				"labelColor": "black",
 				"bend": 0,
 				"start": {
-					"x": 0.8400575456983006,
-					"y": -154.4330031416858
+					"x": 0.3875734148389256,
+					"y": -53.265937950290436
 				},
 				"end": {
-					"x": 5.704045395092521,
-					"y": 2307.4732643953107
+					"x": 3.571873764233146,
+					"y": 2212.131498037889
 				},
 				"arrowheadStart": "none",
 				"arrowheadEnd": "arrow",
@@ -577,7 +497,7 @@
 				"scale": 1
 			},
 			"parentId": "page:page",
-			"index": "aGlJa",
+			"index": "aHnMi",
 			"typeName": "shape"
 		},
 		{
@@ -750,23 +670,6 @@
 		},
 		{
 			"meta": {},
-			"id": "binding:TJS1PttNJtiOQhZShrLzn",
-			"type": "arrow",
-			"fromId": "shape:6OLp3stREHuzCIIgMJ4ES",
-			"toId": "shape:RXUBfTtpFzIfTcgdDz-n2",
-			"props": {
-				"isPrecise": true,
-				"isExact": false,
-				"normalizedAnchor": {
-					"x": 0.5063063534012572,
-					"y": 0.21528256585951366
-				},
-				"terminal": "end"
-			},
-			"typeName": "binding"
-		},
-		{
-			"meta": {},
 			"id": "binding:zG7XmlcckPjX2oX6_iFBM",
 			"type": "arrow",
 			"fromId": "shape:6OLp3stREHuzCIIgMJ4ES",
@@ -775,8 +678,8 @@
 				"isPrecise": true,
 				"isExact": false,
 				"normalizedAnchor": {
-					"x": 0.4833417407477701,
-					"y": 0.11873257336888328
+					"x": 0.47733414288353454,
+					"y": 0.051429326379852376
 				},
 				"terminal": "start"
 			},
@@ -803,6 +706,585 @@
 			},
 			"parentId": "page:page",
 			"index": "aN9D8",
+			"typeName": "shape"
+		},
+		{
+			"id": "pointer:pointer",
+			"typeName": "pointer",
+			"x": 3278.3597412109384,
+			"y": 5858.94198358102,
+			"lastActivityTimestamp": 1777580060872,
+			"meta": {}
+		},
+		{
+			"followingUserId": null,
+			"opacityForNextShape": 1,
+			"stylesForNextShape": {
+				"tldraw:size": "s",
+				"tldraw:color": "violet",
+				"tldraw:geo": "rectangle",
+				"tldraw:horizontalAlign": "start"
+			},
+			"brush": null,
+			"scribbles": [],
+			"cursor": {
+				"type": "default",
+				"rotation": 0
+			},
+			"isFocusMode": false,
+			"exportBackground": true,
+			"isDebugMode": false,
+			"isToolLocked": false,
+			"screenBounds": {
+				"x": 0,
+				"y": 0,
+				"w": 1853.333251953125,
+				"h": 1018.3333129882812
+			},
+			"insets": [
+				false,
+				false,
+				true,
+				false
+			],
+			"zoomBrush": null,
+			"isGridMode": false,
+			"isPenMode": false,
+			"chatMessage": "",
+			"isChatting": false,
+			"highlightedUserIds": [],
+			"isFocused": true,
+			"devicePixelRatio": 2.4000000953674316,
+			"isCoarsePointer": false,
+			"isHoveringCanvas": true,
+			"openMenus": [],
+			"isChangingStyle": false,
+			"isReadonly": false,
+			"meta": {},
+			"duplicateProps": null,
+			"id": "instance:instance",
+			"currentPageId": "page:page",
+			"typeName": "instance"
+		},
+		{
+			"editingShapeId": null,
+			"croppingShapeId": null,
+			"selectedShapeIds": [
+				"shape:U3Ety9DVJWCwlDZ_vDaNn"
+			],
+			"hoveredShapeId": "shape:U3Ety9DVJWCwlDZ_vDaNn",
+			"erasingShapeIds": [],
+			"hintingShapeIds": [],
+			"focusedGroupId": null,
+			"meta": {},
+			"id": "instance_page_state:page:page",
+			"pageId": "page:page",
+			"typeName": "instance_page_state"
+		},
+		{
+			"x": -1786.4945068359384,
+			"y": -5099.944608092739,
+			"z": 1,
+			"meta": {},
+			"id": "camera:page:page",
+			"typeName": "camera"
+		},
+		{
+			"x": 803.4639282226572,
+			"y": 2903.585468979846,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:SvcOvFQdWL09zhzzO57_T",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "s",
+				"w": 1097.3671875,
+				"text": "You have essentially reached the \"address registration\" phase of your server startup.\n\n### Why this specific line is the backbone of your server:\n\n1.  **Identity Assignment**: Before this call, your `serverSocket` is just a raw communication channel created by \nthe OS—it has no \"address\" or \"port\" associated with it. Calling `bind()` is the act of permanently linking your \nprogram's socket to a specific local port and IP address, essentially saying \"This is where I live on the network.\"\n2.  **The Casting (`(sockaddr*)`)**: As mentioned, C-style socket APIs predate C++ polymorphism, so they use \na generic `struct sockaddr*` type. By casting your `sockaddr_in` (which is specifically for IPv4) to `struct sockaddr*`,\n you are telling the kernel to treat the memory as a general address structure. The kernel then looks at \nthe `sin_family` field inside your struct to realize, \"Oh, this is actually an IPv4 address,\" and proceeds accordingly.\n3.  **The Size (`sizeof`)**: This is non-negotiable because the kernel needs to know exactly how much memory to \ncopy from your application into kernel space. If you provided the wrong size, the kernel might read invalid memory \nor ignore parts of your address structure, potentially leading to security vulnerabilities or immediate crashes.\n\n### The result of a successful bind:\nOnce `bind()` returns `0`, your server is officially \"hooked\" into the OS network stack. You have reserved that port \n(e.g., 6667 for IRC), and no other process on your machine will be able to bind to that same port until your server \ncloses or exits. You are now ready to call `listen()`, which is the final instruction needed to start accepting incoming \nconnections from your IRC clients.",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aO4tH",
+			"typeName": "shape"
+		},
+		{
+			"x": 804.9287109375009,
+			"y": 3414.426103928026,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:jjPoGrElMgnppScX_s45f",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "s",
+				"w": 1194.8345947265625,
+				"text": "The kernel maintains complex internal data structures to track every single socket bound to an address and port.\n\n\nWhen you call bind(), the kernel doesn't just store the information inside your specific socket object; it registers that \nmapping in global system-wide hash tables (often referred to as bhash or bind hash tables).\n\nWhy Hash Tables? The kernel needs to perform lookups extremely fast. When a packet arrives from the network, \nthe kernel must be able to instantly answer the question: \"Does any socket on this system \"own\" the destination \nIP and port in this packet?\" If it had to scan a long list of all sockets, the network performance would be terrible. \nA hash table allows the kernel to perform this lookup in near-constant time.\n\nWhat it tracks: These tables track the mapping of local IP addresses and local ports to specific struct sock (socket) objects.\n\nConflict Detection: When you call bind(), the kernel checks these tables. If your request maps to an entry that is already \ntaken by another socket, the kernel returns an \"Address already in use\" error.\n\nThe Lookup Process (Packet Reception)\nWhen a TCP packet hits your network card (NIC), the kernel's network stack takes over:\n\nDecoding: It extracts the source IP, source port, destination IP, and destination port.\n\nLookup: It uses these values to query its internal hash tables to find the specific struct sock object associated with that \nconnection.\n\nDelivery: Once found, it moves the data from the network buffer into the receive queue of that specific socket.\n\nNotification: It then updates the socket state so that if your process is blocked in poll() or select(), the kernel knows it's time \nto wake you up.\n\nSo, your bind() call isn't just about your process; it is a registration event that updates the global state of the Linux kernel's \nnetworking subsystem.",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aP9ra",
+			"typeName": "shape"
+		},
+		{
+			"x": 810.5863037109384,
+			"y": 3449.128078051323,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:ms6JxHGaS427zKRfpyIo7",
+			"type": "text",
+			"props": {
+				"color": "light-green",
+				"size": "s",
+				"w": 192.41275024414062,
+				"text": "The \"Binding Tables\"",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aQ4EE",
+			"typeName": "shape"
+		},
+		{
+			"x": 1192.9495849609384,
+			"y": 4194.12661767337,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:SGQFnEu2hJ6CJS9wJZN0e",
+			"type": "text",
+			"props": {
+				"color": "light-green",
+				"size": "s",
+				"w": 362.69268798828125,
+				"text": "visualize how the kernel manages this",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aR4Lo",
+			"typeName": "shape"
+		},
+		{
+			"x": 800.9411010742197,
+			"y": 4256.186712094055,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:98K3IAZE_8pabFUHKNo5o",
+			"type": "text",
+			"props": {
+				"color": "light-green",
+				"size": "s",
+				"w": 1154.118408203125,
+				"text": "imagine a System-Wide Binding Hash Table. This is not a human-readable list, but a highly optimized structure the kernel \nuses for instant lookups.\n\nExample: The Kernel's Binding Table\nWhen your ft_irc server calls bind(..., 0.0.0.0, 6667), the kernel adds an entry to its internal hash table. If a web server is \nalso running, the table might look simplified like this:\n\n| Local IP  | Local Port | Protocol | Socket ID (Reference)         | State   |\n| --------- | ---------- | -------- | ---------------------------   | ------   |\n| 0.0.0.0     | 6667        | TCP       | 0xaf31 (Your ft_irc server)   | LISTEN |\n| 127.0.0.1   | 80            | TCP       | 0xbc92 (Local Web Server)   | LISTEN |\n| 0.0.0.0     | 22            | TCP       | 0xde10 (SSH Daemon)           | LISTEN |",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aS0b2",
+			"typeName": "shape"
+		},
+		{
+			"x": 803.1188354492197,
+			"y": 4569.77140082459,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:C52rqfufouppyiYfwGIrR",
+			"type": "text",
+			"props": {
+				"color": "light-green",
+				"size": "s",
+				"w": 1136.911376953125,
+				"text": "How this table is used:\nPacket Arrival: A packet arrives from the internet destined for 192.168.1.5 on port 6667.\n\nLookup: The kernel checks the hash table for a match.\n\nIt sees 0.0.0.0:6667 (the INADDR_ANY entry you created).\n\nBecause 0.0.0.0 acts as a wildcard, it matches the destination 192.168.1.5:6667.\n\nDelivery: The kernel finds the Socket ID (0xaf31) associated with that entry. It then \"wakes up\" your process \n(which is likely blocked in poll()) and delivers the packet data into the receive buffer of your ft_irc socket.\n\nWhy this structure matters to you:\nThe Conflict: If you tried to run a second IRC server and called bind(..., 0.0.0.0, 6667), the kernel would check the table, \nsee an existing entry for 6667 with the wildcard IP 0.0.0.0, and immediately return \"Address already in use.\"\n\nThe Power of INADDR_ANY: By using INADDR_ANY, you are telling the kernel to claim that port across every IP address \nassigned to the host, ensuring your server is reachable no matter which network interface the client used to connect.\n\nThis table is the kernel's way of maintaining order in a system where dozens of processes might be trying to listen for \nnetwork traffic at the same time.",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aT3nz",
+			"typeName": "shape"
+		},
+		{
+			"x": 506.7679443359384,
+			"y": 2166.4783272618142,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:u9Nmli44qDXItFAjhlTP-",
+			"type": "arrow",
+			"props": {
+				"dash": "draw",
+				"size": "s",
+				"fill": "none",
+				"color": "light-green",
+				"labelColor": "black",
+				"bend": 0,
+				"start": {
+					"x": 0,
+					"y": 717.0045008384623
+				},
+				"end": {
+					"x": -0.218109130859375,
+					"y": 3527.0812734160036
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"text": "",
+				"labelPosition": 0.5,
+				"font": "draw",
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aViqF",
+			"typeName": "shape"
+		},
+		{
+			"meta": {},
+			"id": "binding:YEqYO-UufmuJupyVX5PKQ",
+			"type": "arrow",
+			"fromId": "shape:u9Nmli44qDXItFAjhlTP-",
+			"toId": "shape:oaadj5JY3ik3GybKnGd2C",
+			"props": {
+				"isPrecise": true,
+				"isExact": false,
+				"normalizedAnchor": {
+					"x": 0.5,
+					"y": 0.5
+				},
+				"terminal": "end"
+			},
+			"typeName": "binding"
+		},
+		{
+			"x": 383.9196319580087,
+			"y": 5116.430766560224,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:r1hHR42dXL9xwQ2Uh4ZAk",
+			"type": "geo",
+			"props": {
+				"w": 260.7356719970703,
+				"h": 57.30145263671875,
+				"geo": "rectangle",
+				"color": "light-green",
+				"labelColor": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "s",
+				"font": "draw",
+				"text": "",
+				"align": "middle",
+				"verticalAlign": "middle",
+				"growY": 0,
+				"url": "",
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aU34M",
+			"typeName": "shape"
+		},
+		{
+			"x": 436.3837890625009,
+			"y": 5131.844157673505,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:oaadj5JY3ik3GybKnGd2C",
+			"type": "text",
+			"props": {
+				"color": "light-green",
+				"size": "s",
+				"w": 146.76821899414062,
+				"text": "listen () syscall",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aV7U4",
+			"typeName": "shape"
+		},
+		{
+			"x": 811.9078979492197,
+			"y": 5231.990703083661,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:5NE-dZcJXT_DosgGO6QdD",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "s",
+				"w": 1131.0260009765625,
+				"text": "The listen(serverSocket, 10) system call is the critical transition that transforms your socket from an active \"caller\" \ninto a passive \"listener.\"\n\nKey functions of listen():\nPassive Mode: It signals the kernel that this socket is intended to accept incoming connection requests rather than \ninitiate them.\n\nQueue Creation: It informs the kernel to create a connection request queue (also known as the \"backlog queue\").\n\nBacklog Limit: The integer 10 is the backlog argument. It tells the kernel to allow up to 10 pending connection requests \nto wait in line while your server is busy processing existing connections. If the 11th client attempts to connect while \nthe queue is full, the kernel will generally ignore the request or send a \"Connection Refused\" error, depending on \nthe system configuration.\n\nWhy it is not a \"Blocking\" Call:\nA common misconception is that listen() waits for a client to show up—it does not. It is a near-instant configuration \ncall that prepares the kernel's network stack. The server only begins to \"wait\" (or block) once you enter your main \nevent loop and call accept() or poll(). listen() is purely the setup phase that ensures the kernel is ready to handle \nthe TCP handshake process on your behalf",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aW2oh",
+			"typeName": "shape"
+		},
+		{
+			"x": 1056.4065551757822,
+			"y": 5126.21450075806,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:y5YtOw26iiH8DRp3R-zxY",
+			"type": "text",
+			"props": {
+				"color": "light-green",
+				"size": "s",
+				"w": 280.51820373535156,
+				"text": "listen(serverSocket, 10)",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": false,
+				"scale": 1.473606435892283
+			},
+			"parentId": "page:page",
+			"index": "aX1CK",
+			"typeName": "shape"
+		},
+		{
+			"x": 811.6409912109384,
+			"y": 5718.990898397517,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:MKXjOBHAFkvlYvGsba7Hu",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "s",
+				"w": 1124.8345947265625,
+				"text": "\nThe Concept\n\nWhen your server calls listen(serverSocket, 10), the 10 represents the size of that waiting room.\nThe Scenario: Imagine your ft_irc server is currently busy processing a command from a user (\"Client A\").\nThe Influx: Suddenly, 5 new people try to connect at the same time.\nThe Kernel's Role: Since your server is \"busy\" (it hasn't called accept() on these new connections yet), the kernel \nautomatically places these 5 new connection requests into the Accept Queue (the waiting room).\n\nThe Capacity: Because you set the backlog to 10, the kernel will hold up to 10 connections in this queue. \nIf an 11th person arrives while the queue is already full, the kernel will simply refuse the connection, \nand the 11th person will get a \"Connection Refused\" error.\n\nExample: A Busy ft_irc Server\nServer State: Your code is currently in a poll() loop, busy parsing a long message from an existing client.\nConnection A: A new client attempts to connect. The kernel completes the TCP 3-way handshake and \nmoves this connection to the Accept Queue. It sits there, ready to be picked up.\nConnection B - K: 9 more clients arrive. They also complete their handshakes and join the queue. \nThe queue is now full (10/10).\nConnection L: An 11th client tries to connect. The kernel looks at the queue, sees it's full, \nand rejects the request immediately.\nProcessing: Finally, your code finishes parsing the current message, goes back to the top of the loop, and calls accept().\nThe kernel hands you \"Connection A.\"\nThe queue is now at 9/10.\nThe 11th client (who was rejected earlier) can now successfully connect on their next retry!",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aY3cE",
+			"typeName": "shape"
+		},
+		{
+			"x": 812.7152709960947,
+			"y": 5705.63341932555,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:RG2PY4MBpyzrzcAMjXCbF",
+			"type": "text",
+			"props": {
+				"color": "light-violet",
+				"size": "s",
+				"w": 795.66796875,
+				"text": "To understand the backlog, think of it as the waiting room for a popular restaurant.",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aZ3UJ",
+			"typeName": "shape"
+		},
+		{
+			"x": 812.5166625976572,
+			"y": 6364.4230152029695,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:Poe_xxDiEZlgEUFHMLMsD",
+			"type": "text",
+			"props": {
+				"color": "light-violet",
+				"size": "s",
+				"w": 1121.8658447265625,
+				"text": "The listen() system call does not actually know or care about the IP and port.\n\nIt doesn't need to know them because that information was already \"locked in\" to the socket during the bind() step.\n\nThe \"handoff\" of responsibility:\nbind() does the heavy lifting: When you call bind(serverSocket, ...) earlier, you provided the sockaddr_in structure. \nThe kernel took that address/port information and permanently associated it with the serverSocket file descriptor \nin its internal tables.\n\nlisten() just flips a switch: Because the kernel already knows that serverSocket is tied to 0.0.0.0:6667 \n(from the previous bind() call), listen() only needs to know which socket to operate on. It takes the file descriptor \nserverSocket, looks up the internal socket object, and simply marks that object as \"passive\" so it can start accepting\nconnections on the IP/port already assigned to it.\n\nAnalogy:\nThink of the socket like a phone.\nsocket(): You get a phone.\nbind(): You plug the phone into a specific wall jack and assign it a phone number. The phone company (the kernel) now \nknows that anyone dialing that number needs to ring that specific phone.\nlisten(): You take the phone off the hook and set it to \"Auto-Answer\" mode. You don't need to tell the phone company \nyour number again—they already know it because of the wall jack you plugged it into.\nSo, when listen() is called, the kernel just looks at its internal \"wall jack\" mapping for that socket and says, \n\"Okay, this socket is officially in 'Auto-Answer' mode for the address I already have on file.\"",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "aa6LI",
+			"typeName": "shape"
+		},
+		{
+			"x": 818.5224609375009,
+			"y": 6953.454553834283,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:dQUqZi7KZoeu8naGiS6Dz",
+			"type": "text",
+			"props": {
+				"color": "violet",
+				"size": "s",
+				"w": 1426.0260009765625,
+				"text": "The kernel uses a lookup-based system to bridge the gap between the integer you see (the file descriptor) and the \ncomplex data structures it manages.\n\n1. The Per-Process File Descriptor Table\nEvery process in Linux has its own File Descriptor Table stored inside the kernel's process structure (struct task_struct).\n\nWhen your C++ code calls socket(), the kernel creates a new socket object and finds an unused index in your process's \ntable (e.g., index 3).\n\nIt then stores a pointer at index 3 that points to a struct file (which, in the case of sockets, is a \"fake\" file object \nrepresenting your socket).\n\n2. The Indirection Layer\nThe kernel doesn't map your integer 3 directly to your socket's TCP state machine. Instead, it follows a path:\n\nProcess FD Table: The kernel goes to your process's table at index 3 and finds the struct file.\n\nSocket Operations (file_operations): This struct file contains a pointer to a table of function pointers called file_operations. \nBecause it's a socket, these pointers don't point to disk-reading code; they point to networking functions like sock_read, sock_write, sock_sendmsg, etc.\n\nThe Socket Object: Inside the private data of that struct file, there is a pointer to your actual struct socket.\n\n3. Why this \"Pointer Chain\" is brilliant:\nUniform Interface: To your C++ code, read(3, ...) or write(3, ...) looks exactly the same as reading/writing to a file on a disk. \nThe kernel handles the \"translation\" to networking code automatically because of the file_operations pointer chain.\n\nKernel Security: Since your code only ever touches the integer 3, the kernel keeps all the underlying memory \n(the struct socket, the TCP buffers, the protocol state) hidden and protected in kernel space. Your process literally \nhas no way to access the networking structures except by passing that integer 3 back to the kernel through a system call.\n\nSo, whenever you pass serverSocket to bind() or listen(), the kernel simply takes that int, uses it as an index to \nfind the associated struct file in your table, and jumps immediately to the correct networking function to handle your request.",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "ab68j",
+			"typeName": "shape"
+		},
+		{
+			"meta": {},
+			"id": "binding:7iDJ2m2Hc9EzFAFtjfIv0",
+			"type": "arrow",
+			"fromId": "shape:u9Nmli44qDXItFAjhlTP-",
+			"toId": "shape:hxUv6Wox5v9PQv-sokjm6",
+			"props": {
+				"isPrecise": true,
+				"isExact": false,
+				"normalizedAnchor": {
+					"x": 0.4718319647821026,
+					"y": 0.3649201374220793
+				},
+				"terminal": "start"
+			},
+			"typeName": "binding"
+		},
+		{
+			"meta": {},
+			"id": "binding:tNTdudaLopRsUBGpg0mNg",
+			"type": "arrow",
+			"fromId": "shape:6OLp3stREHuzCIIgMJ4ES",
+			"toId": "shape:iHXusl2jB2PyXVaJQmpSH",
+			"props": {
+				"isPrecise": true,
+				"isExact": false,
+				"normalizedAnchor": {
+					"x": 0.5401712673758344,
+					"y": 0.9110612181137155
+				},
+				"terminal": "end"
+			},
+			"typeName": "binding"
+		},
+		{
+			"x": 2049.0433349609384,
+			"y": 2784.104125449917,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:BB5aL3JNJrCUpFeKMegjE",
+			"type": "geo",
+			"props": {
+				"w": 200,
+				"h": 200,
+				"geo": "rectangle",
+				"color": "violet",
+				"labelColor": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "s",
+				"font": "draw",
+				"text": "",
+				"align": "middle",
+				"verticalAlign": "middle",
+				"growY": 0,
+				"url": "",
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "ac7m7",
+			"typeName": "shape"
+		},
+		{
+			"x": 2022.184570312501,
+			"y": 5219.276153458009,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:r5i3PJIMIN8nB7b9-pKT8",
+			"type": "text",
+			"props": {
+				"color": "violet",
+				"size": "s",
+				"w": 1212.1002197265625,
+				"text": "The sockaddr_in structure is the standard C structure used to store IPv4 network addresses and port numbers. \nIt is the essential \"data package\" that you prepare so the kernel knows where to bind your socket.\n\nWhy this specific structure exists\nThe \"in\" suffix: The in stands for Internet. It is specifically designed to hold IPv4 details.\n\nMemory Compatibility: When the original socket API was created in the early 1980s, the designers needed a way \nto pass any type of address (IPv4, IPv6, UNIX domain, etc.) to the bind() system call. They created a generic structure \ncalled sockaddr. However, sockaddr is very hard to work with because it doesn't have dedicated fields for IP addresses or ports.\n\nThe \"Cast\" Solution: sockaddr_in was created to be the same size as the generic sockaddr, but with human-readable fields \n(sin_family, sin_port, sin_addr). This allows you to fill out the easy-to-use sockaddr_in structure and then simply \"cast\" it \nto a generic sockaddr* pointer when passing it to bind().\n\nField Breakdown:\nsin_family: Identifies the address domain (e.g., AF_INET for IPv4).\n\nsin_port: The 16-bit port number (e.g., 6667), stored in Network Byte Order.\n\nsin_addr: The 32-bit IPv4 address, stored as a struct in_addr.\n\nsin_zero[8]: This is \"padding.\" The original designers wanted to ensure the sockaddr_in struct was exactly the same size as the \ngeneric sockaddr struct, so they added 8 bytes of empty space here to fill the structure out to the required size.\n\nIn short, this structure is simply the standardized \"form\" that you fill out and submit to the kernel so it knows precisely how to \nset up your networking endpoint.",
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "ad53V",
+			"typeName": "shape"
+		},
+		{
+			"x": 2009.8929443359384,
+			"y": 5203.831326842739,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:U3Ety9DVJWCwlDZ_vDaNn",
+			"type": "geo",
+			"props": {
+				"w": 1268.466796875,
+				"h": 655.1106567382812,
+				"geo": "rectangle",
+				"color": "violet",
+				"labelColor": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "s",
+				"font": "draw",
+				"text": "",
+				"align": "start",
+				"verticalAlign": "middle",
+				"growY": 0,
+				"url": "",
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "ae06h",
 			"typeName": "shape"
 		}
 	]
