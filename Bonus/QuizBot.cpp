@@ -1,22 +1,45 @@
+
 #include "QuizBot.hpp"
-#include "../includes/replies.hpp"
+#include"../includes/replies.hpp"
 
 
-static std::string trimCRLF(std::string s)
+QuizBot::QuizBot(const std::string& h, int p, const std::string& pass)
+: socketFd(-1), host(h), port(p), password(pass), nick("QuizBot"), user("quizbot"), inbuf(""), activeChannel(""), currentCountry(""), currentAnswer(""), active(false)
+{
+    std::srand(std::time(NULL));
+    loadDB("bonus/quiz_db.txt");
+}
+
+QuizBot::~QuizBot()
+{
+    closeSocket();
+}
+
+void QuizBot::closeSocket()
+{
+    if (socketFd != -1)
+    {
+        close(socketFd);
+        socketFd = -1;
+    }
+}
+
+
+std::string QuizBot::trimCRLF(std::string s)
 {
     while (!s.empty() && (s[s.size() - 1] == '\r' || s[s.size() - 1] == '\n'))
         s.erase(s.size() - 1);
     return s;
 }
 
-static std::string toLower(std::string s)
+std::string QuizBot::toLower(std::string s)
 {
     for (size_t i = 0; i < s.size(); ++i)
-        s[i] = static_cast<char>(std::tolower(static_cast<unsigned char>(s[i])));
+        s[i] = (char)std::tolower((unsigned char)s[i]);
     return s;
 }
 
-static std::string parsePrefixNick(const std::string& line)
+std::string QuizBot::parsePrefixNick(const std::string& line)
 {
     // :nick!user@host ...
     if (line.empty() || line[0] != ':')
@@ -27,52 +50,38 @@ static std::string parsePrefixNick(const std::string& line)
     return line.substr(1, bang - 1);
 }
 
-static bool isNumeric001For(const std::string& line, const std::string& nick)
-{
-    return line.find(" 001 " + nick + " ") != std::string::npos;
-}
 
-static bool isPing(const std::string& line)
+bool QuizBot::isPing(const std::string& line)
 {
     return line.compare(0, 4, "PING") == 0;
 }
 
-static std::string parsePingToken(const std::string& line)
+std::string QuizBot::parsePingToken(const std::string& line)
 {
-    // "PING :token"
+    // "PING :token" or "PING token"
     size_t sp = line.find(' ');
     if (sp == std::string::npos)
         return "";
     std::string tok = trimCRLF(line.substr(sp + 1));
     if (!tok.empty() && tok[0] == ':')
-        tok = tok.substr(1);
+        tok.erase(0, 1);
     return tok;
 }
 
-static bool isJoinToChan(const std::string& line, const std::string& chan, std::string& who)
+bool QuizBot::isNumeric001For(const std::string& line, const std::string& n)
 {
-    // :nick!u@h JOIN :#chan  (your server prints JOIN :#chan)
+    return line.find(" 001 " + n + " ") != std::string::npos;
+}
+
+bool QuizBot::parsePrivmsg(const std::string& line, std::string& who, std::string& target, std::string& text)
+{
     who = parsePrefixNick(line);
-    size_t p = line.find(" JOIN ");
+
+    size_t p = line.find(" PRIVMSG ");
     if (p == std::string::npos)
         return false;
 
-    std::string rest = trimCRLF(line.substr(p + 6));
-    if (!rest.empty() && rest[0] == ':')
-        rest = rest.substr(1);
-
-    return rest == chan;
-}
-
-static bool parsePrivmsg(const std::string& line, std::string& who, std::string& target, std::string& text)
-{
-    who = parsePrefixNick(line);
-
-    size_t cmd = line.find(" PRIVMSG ");
-    if (cmd == std::string::npos)
-        return false;
-
-    size_t tStart = cmd + 9; // " PRIVMSG "
+    size_t tStart = p + 9;
     size_t tEnd = line.find(' ', tStart);
     if (tEnd == std::string::npos)
         return false;
@@ -85,31 +94,64 @@ static bool parsePrivmsg(const std::string& line, std::string& who, std::string&
     return true;
 }
 
-QuizBot::QuizBot(std::string h, int p, std::string pass) : socketFd(-1), host(h), port(p), password(pass), nick("QuizBot"), user("quizbot"), 
-        active(false), gameStarted(false), playerCount(0)
+bool QuizBot::parseInvite(const std::string& line, const std::string& myNick, std::string& whoInvited, std::string& channel)
 {
-    loadDB("bonus/quiz_db.txt");
-    std::srand(std::time(NULL));
-}
+    // Accept:
+    // :a!a@127.0.0.1 INVITE QuizBot #ch
+    // :a!a@127.0.0.1 INVITE QuizBot :#ch
 
-QuizBot::~QuizBot() {}
+    whoInvited = parsePrefixNick(line);
+
+    size_t p = line.find(" INVITE ");
+    if (p == std::string::npos)
+        return false;
+
+    size_t start = p + 8; // after " INVITE "
+    size_t sp = line.find(' ', start);
+    if (sp == std::string::npos)
+        return false;
+
+    std::string invitedNick = line.substr(start, sp - start);
+    if (invitedNick != myNick)
+        return false;
+
+    size_t chanStart = std::string::npos;
+
+    size_t colon = line.find(" :", sp);
+    if (colon != std::string::npos)
+        chanStart = colon + 2;
+    else
+        chanStart = sp + 1;
+
+    channel = trimCRLF(line.substr(chanStart));
+    if (!channel.empty() && channel[0] == ':')
+        channel.erase(0, 1);
+
+    return !channel.empty() && channel[0] == '#';
+}
 
 void QuizBot::loadDB(const std::string& file)
 {
     std::ifstream in(file.c_str());
-    std::string line;
+    if (!in.is_open())
+    {
+        std::cerr << "QuizBot: cannot open DB file: " << file << std::endl;
+        return;
+    }
 
+    std::string line;
     while (std::getline(in, line))
     {
         line = trimCRLF(line);
         if (line.empty())
             continue;
 
-        std::stringstream ss(line);
-        std::string country, capital;
+        size_t sep = line.find('|');
+        if (sep == std::string::npos)
+            continue;
 
-        std::getline(ss, country, '|');
-        std::getline(ss, capital);
+        std::string country = line.substr(0, sep);
+        std::string capital = line.substr(sep + 1);
 
         country = trimCRLF(country);
         capital = trimCRLF(capital);
@@ -119,23 +161,49 @@ void QuizBot::loadDB(const std::string& file)
     }
 }
 
+bool QuizBot::resolveHost(const std::string& host, in_addr& out)
+{
+    if (inet_aton(host.c_str(), &out))
+        return true;
+
+    hostent* h = gethostbyname(host.c_str());
+    if (!h || !h->h_addr_list || !h->h_addr_list[0])
+    {
+        std::cerr << "QuizBot: cannot resolve host: " << host << std::endl;
+        return false;
+    }
+
+    out = *reinterpret_cast<in_addr*>(h->h_addr_list[0]);
+    return true;
+}
+
 void QuizBot::connectToServer()
 {
     socketFd = socket(AF_INET, SOCK_STREAM, 0);
     if (socketFd < 0)
     {
         std::cerr << "socket() failed" << std::endl;
+        socketFd = -1;
         return;
     }
 
     sockaddr_in server;
+    std::memset(&server, 0, sizeof(server));
     server.sin_family = AF_INET;
     server.sin_port = htons(port);
-    server.sin_addr.s_addr = inet_addr(host.c_str());
+
+    in_addr addr;
+    if (!resolveHost(host, addr))
+    {
+        closeSocket();
+        return;
+    }
+    server.sin_addr = addr;
 
     if (connect(socketFd, (sockaddr*)&server, sizeof(server)) < 0)
     {
         std::cerr << "Connection failed" << std::endl;
+        closeSocket();
         return;
     }
 
@@ -146,31 +214,33 @@ void QuizBot::connectToServer()
 
 void QuizBot::sendMsg(const std::string& msg)
 {
-    // send all (blocking)
-    size_t i = 0;
+    if (socketFd < 0)
+        return;
+
+    size_t i= 0;
     while (i < msg.size())
     {
-        size_t n = send(socketFd, msg.c_str() + i, msg.size() - i, 0);
+        ssize_t n = send(socketFd, msg.c_str() + i, msg.size() - i, 0);
         if (n <= 0)
             return;
-        i += static_cast<size_t>(n);
+        i+= (size_t)n;
     }
 }
 
 std::string QuizBot::startQuiz()
 {
     if (quizDB.empty())
-        return "No data";
+        return "No quiz data loaded.";
 
-    int i = std::rand() % quizDB.size();
+    int random = std::rand() % (int)quizDB.size();
     std::map<std::string, std::string>::iterator it = quizDB.begin();
-    for (int j = 0; j < i; j++)
+    for (int i = 0; i < random; i++)
         it++;
 
     currentCountry = it->first;
-    currentAnswer  = it->second;
-
+    currentAnswer = it->second;
     active = true;
+
     return "What is the capital of " + currentCountry + "?";
 }
 
@@ -187,34 +257,44 @@ std::string QuizBot::checkAnswer(const std::string& who, const std::string& msg)
         active = false;
         return who + " is correct! " + currentCountry + " -> " + currentAnswer;
     }
-
-    return who + " wrong answer. Try again.";
+    return "";
 }
-
 
 void QuizBot::run()
 {
-    const std::string channel = "#quizbot";
-
     connectToServer();
+    if (socketFd < 0)
+        return;
 
-    bool joined = false;
-    std::string inbuf;
-    char buffer[2048];
+    bool registered = false;
+    char buffer[512];
 
-    while (1)
+    while (socketFd != -1)
     {
-        size_t r = recv(socketFd, buffer, sizeof(buffer) - 1, 0);
-        if (r <= 0)
-            continue;
+        ssize_t r = recv(socketFd, buffer, sizeof(buffer) - 1, 0);
+
+        if (r == 0)
+        {
+            std::cerr << "QuizBot: server closed connection" << std::endl;
+            closeSocket();
+            break;
+        }
+        if (r < 0)
+        {
+            std::cerr << "QuizBot: recv() failed" << std::endl;
+            closeSocket();
+            break;
+        }
 
         buffer[r] = '\0';
         inbuf += buffer;
 
-        // process each full IRC line
-        size_t eol;
-        while ((eol = inbuf.find("\r\n")) != std::string::npos)
+        while (1)
         {
+            size_t eol = inbuf.find("\r\n");
+            if (eol == std::string::npos)
+                break;
+
             std::string line = inbuf.substr(0, eol);
             inbuf.erase(0, eol + 2);
 
@@ -223,66 +303,64 @@ void QuizBot::run()
 
             std::cout << "RECV: " << line << std::endl;
 
-            // Keep alive (important)
             if (isPing(line))
             {
                 std::string token = parsePingToken(line);
-                // simplest works: "PONG :token\r\n"
                 sendMsg("PONG :" + token + POSTFIX);
                 continue;
             }
 
-            // Join after welcome
-            if (!joined && isNumeric001For(line, nick))
+            if (!registered && isNumeric001For(line, nick))
             {
-                sendMsg("JOIN " + channel + POSTFIX);
-                joined = true;
+                registered = true;
                 continue;
             }
 
-            // When someone joins channel, welcome + ask question
-            std::string whoJoined;
-            if (isJoinToChan(line, channel, whoJoined))
+            std::string inviter;
+            std::string chan;
+            if (parseInvite(line, nick, inviter, chan))
             {
-                if (!whoJoined.empty() && whoJoined != nick)
-                {
-                    playerCount++;
+                sendMsg("JOIN " + chan + POSTFIX);
 
-                    sendMsg("PRIVMSG " + channel + " :Welcome " + whoJoined + "! Answer the question in chat." + std::string(POSTFIX));
+                channels.insert(chan);
+                activeChannel = chan;
 
-                    // Ask a question every time someone new joins (your requirement)
-                    std::string question = startQuiz();
-                    sendMsg("PRIVMSG " + channel + " :" + question + POSTFIX);
-
-                    gameStarted = true;
-                }
+                std::string q = startQuiz();
+                sendMsg("PRIVMSG " + chan + " :" + q + POSTFIX);
                 continue;
             }
 
-            // Handle channel PRIVMSG
             std::string who;
             std::string target;
             std::string text;
             if (parsePrivmsg(line, who, target, text))
             {
-                if (target != channel)
-                    continue;
                 if (who.empty() || who == nick)
                     continue;
-                if (!gameStarted)
-                    continue;
 
-                std::string reply = checkAnswer(who, text);
-
-                // If quiz not active, reply will be empty -> do nothing
-                if (!reply.empty())
-                    sendMsg("PRIVMSG " + channel + " :" + reply + POSTFIX);
-
-                // If answer was correct, active becomes false -> ask next question
-                if (!active)
+                if (!target.empty() && target[0] == '#')
                 {
-                    std::string q = startQuiz();
-                    sendMsg("PRIVMSG " + channel + " :" + q + POSTFIX);
+                    if (channels.find(target) == channels.end())
+                        continue;
+
+                    if (text == "!quiz start")
+                    {
+                        activeChannel = target;
+                        std::string question = startQuiz();
+                        sendMsg("PRIVMSG " + target + " :" + question + POSTFIX);
+                        continue;
+                    }
+
+                    if (target == activeChannel)
+                    {
+                        std::string reply = checkAnswer(who, text);
+                        if (!reply.empty())
+                        {
+                            sendMsg("PRIVMSG " + target + " :" + reply + POSTFIX);
+                            std::string question = startQuiz();
+                            sendMsg("PRIVMSG " + target + " :" + question + POSTFIX);
+                        }
+                    }
                 }
             }
         }
