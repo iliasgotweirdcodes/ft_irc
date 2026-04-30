@@ -3318,8 +3318,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 466.9075919558909,
-			"y": 11640.285967550768,
+			"x": 424.4857169558909,
+			"y": 11613.495623312487,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -3404,9 +3404,9 @@
 		{
 			"id": "pointer:pointer",
 			"typeName": "pointer",
-			"x": -1165.6230472837724,
-			"y": 13500.106731772066,
-			"lastActivityTimestamp": 1776769037164,
+			"x": 420.11914021622783,
+			"y": 11697.45393775502,
+			"lastActivityTimestamp": 1777493829487,
 			"meta": {}
 		},
 		{
@@ -3416,7 +3416,7 @@
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
-				"type": "default",
+				"type": "move",
 				"rotation": 0
 			},
 			"isFocusMode": false,
@@ -3426,8 +3426,8 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1915,
-				"h": 1085.833251953125
+				"w": 1864.1666259765625,
+				"h": 1018.3333129882812
 			},
 			"insets": [
 				false,
@@ -3457,7 +3457,9 @@
 		{
 			"editingShapeId": null,
 			"croppingShapeId": null,
-			"selectedShapeIds": [],
+			"selectedShapeIds": [
+				"shape:T2Rm9ojOXqrXKskUbPU1K"
+			],
 			"hoveredShapeId": null,
 			"erasingShapeIds": [],
 			"hintingShapeIds": [],
@@ -3468,9 +3470,9 @@
 			"typeName": "instance_page_state"
 		},
 		{
-			"x": 8293.748047283772,
-			"y": -9136.95579183066,
-			"z": 0.1,
+			"x": 582.9146732603347,
+			"y": -10824.29640601674,
+			"z": 0.5,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
