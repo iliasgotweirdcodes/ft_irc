@@ -3,48 +3,79 @@
 
 #include <string>
 #include <map>
+#include <set>
+
+// networking / syscalls
+#include <unistd.h>
+#include <sys/socket.h>
+#include <arpa/inet.h>
+#include <netdb.h>
+
+// utils
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <cstdlib>
 #include <ctime>
-#include <unistd.h>
-#include <arpa/inet.h>
 #include <cctype>
+#include <cstring>
 
 class QuizBot
 {
-    private:
-        int socketFd;
-        std::string host;
-        int port;
-        std::string password;
+private:
+    int socketFd;
+    std::string host;
+    int port;
+    std::string password;
 
-        std::string nick;
-        std::string user;
+    std::string nick;
+    std::string user;
 
-        std::map<std::string, std::string> quizDB;
+    // socket input buffer (TCP stream -> IRC lines)
+    std::string inbuf;
 
-        std::string currentCountry;
-        std::string currentAnswer;
+    // channels this bot is currently in
+    std::set<std::string> channels;
+    // channel where quiz is currently active (simplest design)
+    std::string activeChannel;
 
-        bool active;
-        bool gameStarted;
-        int playerCount;
+    // quiz database: Country -> Capital
+    std::map<std::string, std::string> quizDB;
 
-        void loadDB(const std::string& file);
+    std::string currentCountry;
+    std::string currentAnswer;
+    bool active;
 
-    public:
-        QuizBot(std::string host, int port, std::string pass);
-        ~QuizBot();
+    void loadDB(const std::string& file);
 
-        void connectToServer();
-        void sendMsg(const std::string& msg);
+    // --- parsing helpers ---
+    static std::string trimCRLF(std::string s);
+    static std::string toLower(std::string s);
+    static std::string parsePrefixNick(const std::string& line);
 
-        std::string startQuiz();
-        std::string checkAnswer(const std::string& nick, const std::string& msg);
+    static bool isPing(const std::string& line);
+    static std::string parsePingToken(const std::string& line);
+    static bool isNumeric001For(const std::string& line, const std::string& nick);
 
-        void run();
+    static bool parsePrivmsg(const std::string& line, std::string& who, std::string& target, std::string& text);
+
+    static bool parseInvite(const std::string& line, const std::string& myNick, std::string& whoInvited, std::string& channel);
+
+    // host resolving (so "localhost" works too)
+    static bool resolveHost(const std::string& h, in_addr& out);
+    void closeSocket();
+
+public:
+    QuizBot(const std::string& host, int port, const std::string& pass);
+    ~QuizBot();
+
+    void connectToServer();
+    void sendMsg(const std::string& msg);
+
+    std::string startQuiz();
+    std::string checkAnswer(const std::string& who, const std::string& msg);
+
+    void run();
 };
 
 #endif
