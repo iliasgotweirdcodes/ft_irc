@@ -26,7 +26,7 @@ bonus: $(BONUS_NAME)
 $(BONUS_NAME): $(BONUS_OBJS)
 	$(CPP) $(CPPFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
 
-%.o: %.cpp 
+%.o: %.cpp includes/channel.hpp includes/client.hpp includes/replies.hpp includes/server.hpp Bonus/QuizBot.hpp
 	$(CPP) $(CPPFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
