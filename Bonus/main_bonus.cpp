@@ -7,7 +7,7 @@ int main(int ac, char** av)
 {
     if (ac != 4)
     {
-        std::cerr << "Usage: " << av[0] << " <host> <port> <password>\n" << "Example: " << av[0] << " 127.0.0.1 6666 p\n";
+        std::cerr << "Usage: " << av[0] << " <host> <port> <password>\n" << "Example: " << av[0] << " 127.0.0.1 6666 p" << std::endl;
         return 1;
     }
 
