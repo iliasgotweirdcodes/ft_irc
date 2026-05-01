@@ -22,7 +22,7 @@ make
 This produces:
 - `ircserv`
 
-(Optional) clean targets:
+clean targets:
 ```bash
 make clean
 make fclean
