@@ -24,4 +24,4 @@ int main(int ac, char** av)
     QuizBot bot(host, port, pass);
     bot.run();
     return 0;
-}
+} 

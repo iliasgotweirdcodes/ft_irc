@@ -4,7 +4,6 @@
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
 
-// KICK <channel> <user> [<comment>]
 void Server::cmdKICK(Client* c, const std::vector<std::string>& params)
 {
     if (!c)
@@ -54,15 +53,11 @@ void Server::cmdKICK(Client* c, const std::vector<std::string>& params)
         return;
     }
 
-    // Broadcast KICK to all members (including kicker and victim)
     ch->broadcast(RPL_KICK(makePrefix(c), chanName, targetNick, reason), -1);
 
-    // Remove target from channel
     ch->removeClient(target->getFd());
 
-    // If the kicked client was an operator, remove from operators list too
     ch->removeOperator(target->getFd());
 
-    // Cleanup channel if empty
     removeChannelIfEmpty(chanName);
 }

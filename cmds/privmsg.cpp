@@ -4,7 +4,6 @@
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
 
-// PRIVMSG <receiver> :<text>
 void Server::cmdPRIVMSG(Client* c, const std::vector<std::string>& params)
 {
     if (!c)
@@ -28,8 +27,7 @@ void Server::cmdPRIVMSG(Client* c, const std::vector<std::string>& params)
 
     const std::string fullmsg = RPL_PRIVMSG(makePrefix(c), target, msgText);
 
-    // Channel target
-    if (!target.empty() && (target[0] == '#' || target[0] == '&'))
+    if (!target.empty() && (target[0] == '#'))
     {
         Channel* ch = getChannel(target);
         if (!ch)
@@ -47,7 +45,6 @@ void Server::cmdPRIVMSG(Client* c, const std::vector<std::string>& params)
         return;
     }
 
-    // Nick target
     Client* receiver = getClientByNick(target);
     if (!receiver)
     {

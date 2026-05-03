@@ -34,7 +34,7 @@ static bool isValidChannelName(const std::string& name)
     return true;
 }
 
-// JOIN <channel>{,<channel>} [<key>{,<key>}]
+
 void Server::cmdJOIN(Client* c, const std::vector<std::string>& params)
 {
     if (!c)
@@ -81,7 +81,6 @@ void Server::cmdJOIN(Client* c, const std::vector<std::string>& params)
         if (ch->isClientInChannel(c->getFd()))
             continue;
 
-        // Enforce conditions (invite-only / key / limit)
         JoinResult jr = ch->canJoin(c, key);
         if (jr != JOIN_OK)
         {
@@ -91,18 +90,14 @@ void Server::cmdJOIN(Client* c, const std::vector<std::string>& params)
                 c->sendMessage(ERR_BADCHANNELKEY(nick, chanName));
             else if (jr == JOIN_FULL)
                 c->sendMessage(ERR_CHANNELISFULL(nick, chanName));
-            // JOIN_ALREADY_IN shouldn't happen due to check above
             continue;
         }
 
-        // Join success
         ch->addClient(c);
         ch->removeInvited(c);
 
-        // Broadcast JOIN to channel members (and include joiner)
         ch->broadcast(RPL_JOIN(makePrefix(c), chanName), -1);
 
-        // RFC: send topic (RPL_TOPIC) then names (RPL_NAMREPLY includes the joiner)
         if (!ch->getTopic().empty())
             c->sendMessage(RPL_TOPIC(nick, chanName, ch->getTopic()));
         else

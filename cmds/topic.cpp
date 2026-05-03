@@ -4,7 +4,6 @@
 #include "../includes/client.hpp"
 #include "../includes/replies.hpp"
 
-// TOPIC <channel> [<topic>]
 void Server::cmdTOPIC(Client* c, const std::vector<std::string>& params)
 {
     if (!c)
@@ -33,7 +32,6 @@ void Server::cmdTOPIC(Client* c, const std::vector<std::string>& params)
         return;
     }
 
-    // View topic
     if (params.size() == 1)
     {
         if (ch->getTopic().empty())
@@ -43,7 +41,6 @@ void Server::cmdTOPIC(Client* c, const std::vector<std::string>& params)
         return;
     }
 
-    // Set topic (restricted by +t)
     if (ch->isTopicRestricted() && !ch->isOperator(c->getFd()))
     {
         c->sendMessage(ERR_CHANOPRIVSNEEDED(nick, chanName));
