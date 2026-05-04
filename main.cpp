@@ -1,6 +1,5 @@
 #include "includes/server.hpp"
-#include <iostream>
-#include <cstdlib>
+
 
 
 int main(int argc, char **argv)
@@ -22,7 +21,7 @@ int main(int argc, char **argv)
     if (argv[2][0] == '\0')
     {
         std::cout << "Error : empty password " << std::endl;
-        return -1;
+        return 1;
     }
 
 
@@ -35,7 +34,7 @@ int main(int argc, char **argv)
     }
     catch (const std::exception &e)
     {
-        std::cerr << "Server error: " << e.what() << std::endl;
+        std::cerr << ": " << e.what() << std::endl;
         return 1;
     }
 

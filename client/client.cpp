@@ -67,8 +67,7 @@ void Client::sendMessage(const std::string& msg)
 {
     if (send(fd, msg.c_str(), msg.size(), 0) < 0)
     {
-        throw std::runtime_error("send failed");
-        //std::cerr << "send failed" << std::endl;
+        std::cerr << "send failed" << std::endl;
     }
 }
 
