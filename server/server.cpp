@@ -246,7 +246,8 @@ void Server::sendReply(Client& client, const std::string& msg)
 {
     if (send(client.getFd(), msg.c_str(), msg.size(), 0) < 0)
     {
-        std::cerr << "send failed\n";
+        throw std::runtime_error("send failed");
+        //std::cerr << "send failed\n";
     }
 }
 
