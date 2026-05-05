@@ -82,7 +82,7 @@ void Server::init()
 
 std::string Server::get_ip_add(void)
 {
-    sockaddr_in clientAddr;
+    sockaddr_in clientAddr = {};
     char ipbuf[INET_ADDRSTRLEN];
     const char* res = inet_ntop(AF_INET, &clientAddr.sin_addr, ipbuf, sizeof(ipbuf));
 
@@ -228,6 +228,16 @@ void Server::handleClientMessage(int fd)
     if (!client)
         return;
 
+    for (int i = 0; i < bytes; ++i)
+    {
+        unsigned char c = (unsigned char)buffer[i];
+        if (c != '\r' && c != '\n' && c != '\t' && c < 32 && c != 0)
+        {
+            removeClient(fd);
+            return;
+        }
+    }
+    
     client->appendBuffer(std::string(buffer));
     process_message(client);
 }
