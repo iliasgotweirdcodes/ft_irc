@@ -18,14 +18,14 @@ class Client {
         std::string realname;
         std::string buffer;
         bool authenticated;
-        bool    registered;      // NICK + USER + PASS all done
+        bool    registered;
         bool    passReceived;
         std::string host;
 
     public:
         Client(int fd);
-        Client(const Client& other);            // REQUIRED
-        Client& operator=(const Client& other); // REQUIRED
+        Client(const Client& other);
+        Client& operator=(const Client& other);
         ~Client();
 
         int getFd() const;
@@ -53,7 +53,7 @@ class Client {
         void setRealname(const std::string &realname);
 
         void appendBuffer(const std::string& data);
-        std::string extractMessage(); // Extract full IRC line (\r\n)
+        std::string extractMessage();
 
         bool isAuthenticated() const;
         void authenticate();
