@@ -1,6 +1,4 @@
 #include "includes/server.hpp"
-#include <cstdlib>
-
 
 int main(int argc, char **argv)
 {
