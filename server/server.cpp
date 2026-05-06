@@ -3,11 +3,6 @@
 #include "../includes/channel.hpp"
 #include "../includes/replies.hpp"
 
-#include <signal.h>
-#include <unistd.h>
-#include <cstring>
-
-// ---------------- SAFE GLOBAL EXIT ----------------
 static bool g_running = true;
 
 static void signalHandler(int)
@@ -73,12 +68,6 @@ void Server::init()
 
     std::cout << "Server started\n";
 }
-
-// int Server::get_port(void)
-// {
-//     return (this->port);
-// }
-
 
 std::string Server::get_ip_add(void)
 {
@@ -532,35 +521,6 @@ void Server::clientAuthentication(Client *client, const std::string &cmd, const 
     }
 }
 
-// void Server::handle_nick(Client *client, const std::vector<std::string> &params)
-// {
-//     std::string nick;
-
-//     if (client->getNickname().empty())
-//         nick = UNREGISTERED_NICK;
-//     else
-//         nick = client->getNickname();
-//      if (client->getPassReceived() != true)
-//     {
-//         sendReply(*client, ERR_NOTREGISTERED());
-//         return;
-//     }
-//     if (params.size() < 1)
-//     {
-//         sendReply(*client, ERR_NONICKNAMEGIVEN(nick));
-//         return;
-//     }
-//     client->setNickname(params[0]);
-//     tryRegister(*client);
-//     if (client->getRegistered() == true)
-//     {
-//         for (std::map<int ,Client*>::iterator it = clients.begin(); it != clients.end(); it++)
-//         {
-//             if (Channel::isClientInChannel((*it)->))
-//         }
-//     }
-// }
-
 void Server::handle_nick(Client *client, const std::vector<std::string> &params)
 {
     std::string nick;
@@ -613,8 +573,6 @@ void Server::handle_nick(Client *client, const std::vector<std::string> &params)
 
 void Server::handlecmds(Client *client,const std::string& cmd, const std::vector<std::string>& params)
 {
-    // if (cmd == "QUIT")
-    //     handleQuit(client, params);
     if (cmd == "NICK")
         handle_nick(client, params);
     else if (cmd == "KICK")
@@ -625,27 +583,6 @@ void Server::handlecmds(Client *client,const std::string& cmd, const std::vector
         cmdTOPIC(client, params);
     else if (cmd == "PRIVMSG")
     {
-        // if (params.size() < 2)
-        //     return;
-
-        // std::string channel = params[0];
-        // std::string msg = params[1];
-
-        // // 👉 Call bot on EVERY message
-        // std::string response;
-        // _quizbot.run();
-        // if (msg == "quiz")
-        //     response = _quizbot.startQuiz();
-        // else
-        //     response = _quizbot.checkAnswer(client->getNickname(), msg);
-
-        // // 👉 If bot has something to say → send it
-        // if (!response.empty())
-        // {
-        //     Channel* ch = getChannel(channel);
-        //     if (ch)
-        //         ch->broadcast("QuizBot: " + response, -1);
-        // }
         cmdPRIVMSG(client, params);
     }
     else if (cmd == "JOIN")

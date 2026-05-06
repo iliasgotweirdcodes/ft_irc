@@ -11,6 +11,7 @@
 #include <cstring>
 #include <arpa/inet.h>
 #include <sys/socket.h>
+#include <signal.h>
 
 
 class Client;
