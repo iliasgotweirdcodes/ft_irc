@@ -217,15 +217,15 @@ void Server::handleClientMessage(int fd)
     if (!client)
         return;
 
-    for (int i = 0; i < bytes; ++i)
-    {
-        unsigned char c = (unsigned char)buffer[i];
-        if (c != '\r' && c != '\n' && c != '\t' && c < 32 && c != 0)
-        {
-            removeClient(fd);
-            return;
-        }
-    }
+    // for (int i = 0; i < bytes; ++i)
+    // {
+    //     unsigned char c = (unsigned char)buffer[i];
+    //     if (c != '\r' && c != '\n' && c != '\t' && c < 32 && c != 0)
+    //     {
+    //         removeClient(fd);
+    //         return;
+    //     }
+    // }
     
     client->appendBuffer(std::string(buffer));
     process_message(client);
@@ -426,25 +426,6 @@ void Server::parseAndexec(Client* client, const std::string& line)
     for (size_t i = 0; i < params.size(); ++i)
         std::cout << " " << params[i];
     std::cout << std::endl;
-
-    if (cmd == "PING")
-    {
-        std::string nick;
-
-        if (client->getNickname().empty())
-            nick = UNREGISTERED_NICK;
-        else
-            nick = client->getNickname();
-
-        if (params.size() < 1)
-        {
-            sendReply(*client, ERR_NOORIGIN(nick));
-            return;
-        }
-
-        sendReply(*client, RPL_PONG("ircserv", params[0]));
-        return;
-    }
     if (!client->getRegistered())
     {
         clientAuthentication(client, cmd, params);
