@@ -210,23 +210,10 @@ void Server::handleClientMessage(int fd)
         removeClient(fd);
         return;
     }
-
     buffer[bytes] = '\0';
-
     Client* client = getClient(fd);
     if (!client)
         return;
-
-    // for (int i = 0; i < bytes; ++i)
-    // {
-    //     unsigned char c = (unsigned char)buffer[i];
-    //     if (c != '\r' && c != '\n' && c != '\t' && c < 32 && c != 0)
-    //     {
-    //         removeClient(fd);
-    //         return;
-    //     }
-    // }
-    
     client->appendBuffer(std::string(buffer));
     process_message(client);
 }
