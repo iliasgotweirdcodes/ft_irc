@@ -46,6 +46,9 @@ void Server::init()
         throw std::runtime_error("socket error");
     }
 
+    if (fcntl(serverSocket, O_NONBLOCK) < 0)
+        throw std::runtime_error("fcntl failed");
+    
     int opt = 1;
     setsockopt(serverSocket, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
