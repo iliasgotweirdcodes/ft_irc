@@ -42,12 +42,13 @@ void Server::init()
 
     serverSocket = socket(AF_INET, SOCK_STREAM, 0);
     if (serverSocket < 0)
-    {
         throw std::runtime_error("socket error");
-    }
 
-    if (fcntl(serverSocket, O_NONBLOCK) < 0)
-        throw std::runtime_error("fcntl failed");
+    int flags = fcntl(serverSocket, F_GETFL, 0);
+    if (flags == -1)
+        throw std::runtime_error("fcntl F_GETFL failed");
+    if (fcntl(serverSocket, F_SETFL, flags | O_NONBLOCK) < 0)
+        throw std::runtime_error("fcntl F_SETFL failed");
     
     int opt = 1;
     setsockopt(serverSocket, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
@@ -60,14 +61,9 @@ void Server::init()
     serverAddr.sin_port = htons(port);
 
     if (bind(serverSocket, (sockaddr*)&serverAddr, sizeof(serverAddr)) < 0)
-    {
         throw std::runtime_error("bind failed");
-    }
-
     if (listen(serverSocket, 10) < 0)
-    {
         throw std::runtime_error("listen failed");
-    }
 
     std::cout << "Server started\n";
 }
