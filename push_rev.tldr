@@ -177,8 +177,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 773.9680786132812,
-			"y": 75.55875692916823,
+			"x": 769.0982666015625,
+			"y": 86.90641317916823,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -189,7 +189,7 @@
 				"color": "black",
 				"size": "s",
 				"w": 891.9505004882812,
-				"text": "socket is a ipc method theths allow processes to comminicate with each other and allow data \nexchanged between the applictions on the dame host or in defferent hosts connected by a\nnetwork\n\nAF_INET : adress family ip v4\nthat's tell the kernet to create a comminication end point using the ipv4 protocol\n\nSOCK_STREAM : \nthat's tell the kernel to using the tcp protocol to tranfaire the data \n\n0 : The Reality: The third parameter is the Protocol field. When you pass 0, you are telling the \nkernel: \"I don't want to specify a specific protocol; please just use the default protocol that \ncorresponds to the AF_INET and SOCK_STREAM combination I just requested.\"",
+				"text": "socket is a ipc method theths allow processes to comminicate with each other and allow data \nexchanged between the applictions on the same host or in defferent hosts connected by a\nnetwork\n\nAF_INET : adress family ip v4\nthat's tell the kernet to create a comminication end point using the ipv4 protocol\n\nSOCK_STREAM : \nthat's tell the kernel to using the tcp protocol to tranfaire the data \n\n0 : The Reality: The third parameter is the Protocol field. When you pass 0, you are telling the \nkernel: \"I don't want to specify a specific protocol; please just use the default protocol that \ncorresponds to the AF_INET and SOCK_STREAM combination I just requested.\"",
 				"font": "draw",
 				"textAlign": "start",
 				"autoSize": true,
@@ -339,8 +339,8 @@
 			"props": {
 				"color": "black",
 				"size": "s",
-				"w": 872.2760009765625,
-				"text": "you are telling the kernel :enable this options with this socket \"dont work with the default\"\nthis syscall is pawerfaul configiration tell that's allow you to modify the behavor of a socket\nat the kernel level before it become active  \n\nserverSocket: the socket fd;\nSOL_SOCKET: here is a small intro of the network stack \nthe network stack is an archetecture thath allows your application te comminicate \nover a network without needing to know how thw underlaying hardware actually work.\n\nthe layers of the network stack \nthis layers works togather from the top (application) to the bottom (physicl hardware)",
+				"w": 868.3892822265625,
+				"text": "you are telling the kernel :enable this options with this socket \"dont work with the default\"\nthis syscall is pawerfaul configiration that's allow you to modify the behavor of a socket\nat the kernel level before it become active  \n\nserverSocket: the socket fd;\nSOL_SOCKET: here is a small intro of the network stack \nthe network stack is an archetecture thath allows your application te comminicate \nover a network without needing to know how the underlaying hardware actually work.\n\nthe layers of the network stack \nthis layers works togather from the top (application) to the bottom (physicl hardware)",
 				"font": "draw",
 				"textAlign": "start",
 				"autoSize": true,
@@ -707,87 +707,6 @@
 			"parentId": "page:page",
 			"index": "aN9D8",
 			"typeName": "shape"
-		},
-		{
-			"id": "pointer:pointer",
-			"typeName": "pointer",
-			"x": 3278.3597412109384,
-			"y": 5858.94198358102,
-			"lastActivityTimestamp": 1777580060872,
-			"meta": {}
-		},
-		{
-			"followingUserId": null,
-			"opacityForNextShape": 1,
-			"stylesForNextShape": {
-				"tldraw:size": "s",
-				"tldraw:color": "violet",
-				"tldraw:geo": "rectangle",
-				"tldraw:horizontalAlign": "start"
-			},
-			"brush": null,
-			"scribbles": [],
-			"cursor": {
-				"type": "default",
-				"rotation": 0
-			},
-			"isFocusMode": false,
-			"exportBackground": true,
-			"isDebugMode": false,
-			"isToolLocked": false,
-			"screenBounds": {
-				"x": 0,
-				"y": 0,
-				"w": 1853.333251953125,
-				"h": 1018.3333129882812
-			},
-			"insets": [
-				false,
-				false,
-				true,
-				false
-			],
-			"zoomBrush": null,
-			"isGridMode": false,
-			"isPenMode": false,
-			"chatMessage": "",
-			"isChatting": false,
-			"highlightedUserIds": [],
-			"isFocused": true,
-			"devicePixelRatio": 2.4000000953674316,
-			"isCoarsePointer": false,
-			"isHoveringCanvas": true,
-			"openMenus": [],
-			"isChangingStyle": false,
-			"isReadonly": false,
-			"meta": {},
-			"duplicateProps": null,
-			"id": "instance:instance",
-			"currentPageId": "page:page",
-			"typeName": "instance"
-		},
-		{
-			"editingShapeId": null,
-			"croppingShapeId": null,
-			"selectedShapeIds": [
-				"shape:U3Ety9DVJWCwlDZ_vDaNn"
-			],
-			"hoveredShapeId": "shape:U3Ety9DVJWCwlDZ_vDaNn",
-			"erasingShapeIds": [],
-			"hintingShapeIds": [],
-			"focusedGroupId": null,
-			"meta": {},
-			"id": "instance_page_state:page:page",
-			"pageId": "page:page",
-			"typeName": "instance_page_state"
-		},
-		{
-			"x": -1786.4945068359384,
-			"y": -5099.944608092739,
-			"z": 1,
-			"meta": {},
-			"id": "camera:page:page",
-			"typeName": "camera"
 		},
 		{
 			"x": 803.4639282226572,
@@ -1205,36 +1124,6 @@
 			"typeName": "binding"
 		},
 		{
-			"x": 2049.0433349609384,
-			"y": 2784.104125449917,
-			"rotation": 0,
-			"isLocked": false,
-			"opacity": 1,
-			"meta": {},
-			"id": "shape:BB5aL3JNJrCUpFeKMegjE",
-			"type": "geo",
-			"props": {
-				"w": 200,
-				"h": 200,
-				"geo": "rectangle",
-				"color": "violet",
-				"labelColor": "black",
-				"fill": "none",
-				"dash": "draw",
-				"size": "s",
-				"font": "draw",
-				"text": "",
-				"align": "middle",
-				"verticalAlign": "middle",
-				"growY": 0,
-				"url": "",
-				"scale": 1
-			},
-			"parentId": "page:page",
-			"index": "ac7m7",
-			"typeName": "shape"
-		},
-		{
 			"x": 2022.184570312501,
 			"y": 5219.276153458009,
 			"rotation": 0,
@@ -1286,6 +1175,82 @@
 			"parentId": "page:page",
 			"index": "ae06h",
 			"typeName": "shape"
+		},
+		{
+			"id": "pointer:pointer",
+			"typeName": "pointer",
+			"x": 1280.1191101074219,
+			"y": 701.8573649616526,
+			"lastActivityTimestamp": 1777630116610,
+			"meta": {}
+		},
+		{
+			"followingUserId": null,
+			"opacityForNextShape": 1,
+			"stylesForNextShape": {},
+			"brush": null,
+			"scribbles": [],
+			"cursor": {
+				"type": "default",
+				"rotation": 0
+			},
+			"isFocusMode": false,
+			"exportBackground": true,
+			"isDebugMode": false,
+			"isToolLocked": false,
+			"screenBounds": {
+				"x": 0,
+				"y": 0,
+				"w": 1853.333251953125,
+				"h": 1018.3333129882812
+			},
+			"insets": [
+				false,
+				false,
+				true,
+				false
+			],
+			"zoomBrush": null,
+			"isGridMode": false,
+			"isPenMode": false,
+			"chatMessage": "",
+			"isChatting": false,
+			"highlightedUserIds": [],
+			"isFocused": true,
+			"devicePixelRatio": 2.4000000953674316,
+			"isCoarsePointer": false,
+			"isHoveringCanvas": true,
+			"openMenus": [],
+			"isChangingStyle": false,
+			"isReadonly": false,
+			"meta": {},
+			"duplicateProps": null,
+			"id": "instance:instance",
+			"currentPageId": "page:page",
+			"typeName": "instance"
+		},
+		{
+			"editingShapeId": "shape:6Es6u-ZLbPfwSDGCjxzkh",
+			"croppingShapeId": null,
+			"selectedShapeIds": [
+				"shape:6Es6u-ZLbPfwSDGCjxzkh"
+			],
+			"hoveredShapeId": "shape:6Es6u-ZLbPfwSDGCjxzkh",
+			"erasingShapeIds": [],
+			"hintingShapeIds": [],
+			"focusedGroupId": null,
+			"meta": {},
+			"id": "instance_page_state:page:page",
+			"pageId": "page:page",
+			"typeName": "instance_page_state"
+		},
+		{
+			"x": 24.685577392578125,
+			"y": 633.3770100383474,
+			"z": 0.5,
+			"meta": {},
+			"id": "camera:page:page",
+			"typeName": "camera"
 		}
 	]
 }

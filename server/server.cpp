@@ -427,25 +427,6 @@ void Server::parseAndexec(Client* client, const std::string& line)
     for (size_t i = 0; i < params.size(); ++i)
         std::cout << " " << params[i];
     std::cout << std::endl;
-
-    if (cmd == "PING")
-    {
-        std::string nick;
-
-        if (client->getNickname().empty())
-            nick = UNREGISTERED_NICK;
-        else
-            nick = client->getNickname();
-
-        if (params.size() < 1)
-        {
-            sendReply(*client, ERR_NOORIGIN(nick));
-            return;
-        }
-
-        sendReply(*client, RPL_PONG("ircserv", params[0]));
-        return;
-    }
     if (!client->getRegistered())
     {
         clientAuthentication(client, cmd, params);
